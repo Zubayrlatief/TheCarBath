@@ -20,7 +20,7 @@ export const faqService = [
   { q: 'What are your opening hours?', a: 'We are open on Saturday from 9am to 6pm and on Sunday from 10am to 6pm, by appointment only. Book a time online, phone 068 507 0088 or send a WhatsApp. We take one car at a time, so each time slot is yours alone.' },
   { q: 'Do you need my water or electricity?', a: 'No water is needed, because we bring our own supply. Power is optional: we can use a standard 220V outlet or bring our own generator.' },
   { q: 'How much notice do you need?', a: 'We ask for at least 24 hours’ notice. Same-day bookings may be possible, depending on availability, and can carry an extra charge.' },
-  { q: 'How quickly do you confirm a booking?', a: 'We confirm every booking within 4 hours, by email or SMS.' },
+  { q: 'How quickly do you confirm a booking?', a: 'Online bookings are confirmed straight away: you get an email with the details and a calendar invite, and a reminder the evening before. Bookings by WhatsApp or phone are confirmed in the chat.' },
   { q: 'What is your cancellation policy?', a: 'Cancelling is free up to 24 hours before your booking. Cancellations within 24 hours may incur a 50% fee, and no-shows are charged in full.' },
   { q: 'What happens if it rains?', a: 'We may reschedule for weather or safety. There is no charge when we reschedule or cancel, and we will offer another time.' },
   { q: 'Which vehicles do you work on?', a: 'We work on cars, bakkies and SUVs. We do not service commercial vehicles over 3.5 tons. Motorcycles and recreational vehicles need special arrangements, and classic or modified cars may need extra care and carry extra charges.' },

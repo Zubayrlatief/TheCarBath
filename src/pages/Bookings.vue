@@ -3,14 +3,15 @@
     <section class="book-head chapter-ink">
       <div class="wrap">
         <h1 class="quiet" data-snap>Book a car wash or detail in Cape Town.</h1>
-        <p class="lead" data-rise>Tell us the car, the place and the time. We’ll confirm your appointment within 4 hours.</p>
+        <p class="lead" data-rise>Pick the service, the place and a free time, and you’re booked. We’ll email your confirmation and remind you the evening before.</p>
       </div>
     </section>
 
     <section class="book chapter-paper">
       <div v-if="sent" class="wrap book__done" role="status">
-        <h2 class="quiet">Booking received.</h2>
+        <h2 class="quiet">You’re booked.</h2>
         <p class="lead">{{ sent }}</p>
+        <p class="book__help">Need to change it? <a :href="contact.whatsapp" target="_blank" rel="noopener">WhatsApp us</a> or call <a :href="contact.phoneHref">{{ contact.phone }}</a>.</p>
         <div class="book__done-actions">
           <RouterLink class="btn btn--ink" to="/"><FlipLabel text="Back home" /></RouterLink>
           <button class="arrow-link" type="button" @click="sent = ''"><FlipLabel text="Book another" /><Arrow /></button>
@@ -282,7 +283,7 @@ async function slotIsFree() {
     slotError.value = 'That time is already booked. Please choose another.'
     return false
   } catch {
-    // A failed check should not lose the customer; the team confirms every booking anyway.
+    // A failed check should not lose the customer: the booking itself re-checks the time atomically.
     return true
   } finally {
     checking.value = false
@@ -306,13 +307,14 @@ async function handleSubmit() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         ...form,
+        mode: mode.value,
         // The API expects customBusinessPark for both 'other' and 'private'.
         customBusinessPark: form.businessPark === 'private' ? form.privateLocation : form.customBusinessPark,
       }),
     })
     const result = await response.json()
     if (response.ok) {
-      sent.value = result.message || 'Tell us the car, the place and the time. We’ll confirm your appointment within 4 hours.'
+      sent.value = result.message || `See you ${whenText.value}. Check your email for the confirmation.`
       Object.assign(form, blank(), { preferredDate: days.value[0] })
       mode.value = ''
       tried.value = false

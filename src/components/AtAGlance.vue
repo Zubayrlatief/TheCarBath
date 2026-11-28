@@ -26,6 +26,6 @@ const facts = [
   { k: 'Hours', v: contact.hours },
   { k: 'Reviews', v: `${rating.score} stars from ${rating.count} Google reviews` },
   { k: 'Experience', v: '4+ years, with public liability insurance' },
-  { k: 'Book', v: `Online, on WhatsApp or on ${contact.phone}. Confirmed within 4 hours` },
+  { k: 'Book', v: `Online, on WhatsApp or on ${contact.phone}. Online bookings are confirmed instantly` },
 ]
 </script>

@@ -59,7 +59,7 @@ export const pages = {
   },
   '/bookings': {
     title: 'Book a Car Wash or Detail in Cape Town | The Car Bath',
-    description: 'Book a car wash, valet or detail in Cape Town online. Choose the service, the place and the time, and we will confirm your appointment.',
+    description: 'Book a car wash, valet or detail in Cape Town online. Choose the service, the place and a free time, and you are booked straight away.',
     crumb: 'Book',
   },
 }
