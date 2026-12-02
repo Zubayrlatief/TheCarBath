@@ -38,8 +38,8 @@ export const services = [
     amount: 450,
     image: '/img/bmw-m340i-interior-cape-town.webp',
     alt: 'Steering wheel, console and leather seat inside a BMW M340i',
-    line: 'A complete clean, for biweekly or monthly bookings.',
-    includes: ['Everything in the Essential Wash', 'Engine bay clean'],
+    line: 'A deep clean inside and out, for monthly bookings.',
+    includes: ['Everything in the Essential Wash', 'Snow foam pre-wash', 'Seats and carpets shampooed and wet-vacuumed', 'Wheels and rims deep cleaned', 'Door shuts cleaned', 'Dashboard and trim cleaned and UV protected', 'Spray wax for extra gloss', 'Engine bay clean'],
   },
   {
     id: 'executive-detail',
@@ -50,8 +50,9 @@ export const services = [
     amount: 1500,
     image: '/img/bmw-x6m-matte-black-front.webp',
     alt: 'Matte black BMW X6 M under a carport, front view of its grille and headlight',
-    line: 'A thorough clean inside and out, for monthly or occasional use.',
-    includes: ['Everything in the Signature Valet', 'Exterior deep clean', 'Clay bar treatment and polish, for shine only, no paint protection', 'Engine bay detailing'],
+    line: 'Clay bar and polish for the paint, for occasional use. By appointment only.',
+    byAppointment: true,
+    includes: ['Everything in the Signature Valet', 'Exterior deep clean', 'Clay bar treatment and polish, for shine (not paint correction)', 'Engine bay detailing'],
   },
 ]
 

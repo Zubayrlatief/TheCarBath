@@ -38,7 +38,7 @@ writeFileSync('public/llms.txt', `# The Car Bath
 
 ## Key facts
 
-${services.map((s) => `- ${s.name}: ${s.priceLabel}. ${includesSentence(s)}.`).join('\n')}
+${services.map((s) => `- ${s.name}: ${s.priceLabel}${s.byAppointment ? ', by appointment only' : ''}. ${includesSentence(s)}.`).join('\n')}
 - Headlight restoration: priced by quote.
 - Paint correction: not offered.
 - Ceramic coating: not offered.

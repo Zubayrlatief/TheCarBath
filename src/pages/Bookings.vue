@@ -23,13 +23,14 @@
           <fieldset id="step-service" class="step" :class="{ 'is-missing': show('service') }">
             <legend class="book__legend"><span class="step__n">1</span> Which service?</legend>
             <div class="svc-list">
-              <label v-for="s in services" :key="s.id" class="svc" :class="{ 'is-on': form.service === s.id }">
+              <label v-for="s in bookable" :key="s.id" class="svc" :class="{ 'is-on': form.service === s.id }">
                 <input v-model="form.service" type="radio" name="service" :value="s.id" />
                 <span class="svc__name">{{ s.name }}</span>
                 <span class="svc__line">{{ s.includes.slice(0, 2).join('. ') }}.</span>
                 <span class="svc__price">{{ s.priceLabel }}</span>
               </label>
             </div>
+            <p class="field-note book__exec">The Executive Detail is by appointment only. <a :href="executiveWhatsApp" target="_blank" rel="noopener">WhatsApp us</a> to arrange it.</p>
             <p v-if="show('service')" class="step__error">Choose a service.</p>
           </fieldset>
 
@@ -152,6 +153,10 @@ const blank = () => ({
 
 const form = reactive(blank())
 
+// The Executive Detail is by appointment only, so it is arranged on WhatsApp, not booked here.
+const bookable = services.filter((s) => !s.byAppointment)
+const executiveWhatsApp = `${contact.whatsapp}?text=${encodeURIComponent('Hi The Car Bath, I would like to book an Executive Detail.')}`
+
 const modes = [
   { id: 'mobile', name: 'Mobile', line: 'We come to your home or office.' },
   { id: 'onsite', name: 'On site', line: 'At your business park or apartment block, on its set day.' },
@@ -211,7 +216,7 @@ onMounted(() => {
   // Date and query are per-visitor, so they are set after the pre-rendered page hydrates.
   days.value = nextOpenDays(8)
   form.preferredDate = days.value[0]
-  if (services.some((s) => s.id === route.query.service)) form.service = route.query.service
+  if (bookable.some((s) => s.id === route.query.service)) form.service = route.query.service
   if (modes.some((m) => m.id === route.query.mode)) mode.value = route.query.mode
 })
 

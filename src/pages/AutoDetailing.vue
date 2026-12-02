@@ -27,7 +27,8 @@
             <ul class="ring-list ring-list--tight">
               <li v-for="item in current.includes" :key="item"><RingBullet /><span>{{ item }}</span></li>
             </ul>
-            <RouterLink class="btn btn--teal" :to="`/bookings?service=${current.id}`"><FlipLabel :text="`Book ${current.tab}`" /></RouterLink>
+            <a v-if="current.byAppointment" class="btn btn--teal" :href="appointmentLink(current)" target="_blank" rel="noopener"><FlipLabel text="WhatsApp to book" /></a>
+            <RouterLink v-else class="btn btn--teal" :to="`/bookings?service=${current.id}`"><FlipLabel :text="`Book ${current.tab}`" /></RouterLink>
           </div>
         </div>
       </div>
@@ -104,7 +105,7 @@ import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { faqCare, faqPricing, faqService } from '../data/faq'
 import { faqSchema, pages, serviceSchema } from '../data/seo'
-import { services, highEndNote } from '../data/site'
+import { contact, services, highEndNote } from '../data/site'
 
 const root = useChoreography()
 const faq = [faqPricing[1], faqPricing[2], faqPricing[4], faqService[0], faqCare[1], faqCare[4]]
@@ -144,4 +145,6 @@ onMounted(() => {
 })
 const current = computed(() => services.find((s) => s.id === active.value))
 const select = (id) => { active.value = id }
+// By-appointment services are arranged on WhatsApp, with the message already written.
+const appointmentLink = (s) => `${contact.whatsapp}?text=${encodeURIComponent(`Hi The Car Bath, I would like to book a${/^[AEIOU]/i.test(s.name) ? 'n' : ''} ${s.name}.`)}`
 </script>

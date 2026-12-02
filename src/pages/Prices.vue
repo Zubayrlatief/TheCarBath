@@ -5,7 +5,7 @@
         <div>
         <nav class="crumbs" aria-label="Breadcrumb"><RouterLink to="/">Home</RouterLink> <span aria-hidden="true">/</span> <span aria-current="page">Prices</span></nav>
         <h1 class="quiet svc-head__title" data-snap>Car wash and detailing prices in Cape Town.</h1>
-        <p class="lead svc-head__answer" data-rise>An Essential Wash costs R160, a Signature Valet costs R450, and an Executive Detail costs R1500. Those prices are the same for cars, bakkies and SUVs, mobile or on site, though high-end cars may cost more after inspection. They include VAT where applicable, and you pay when the work is done.</p>
+        <p class="lead svc-head__answer" data-rise>An Essential Wash costs R160, a Signature Valet costs R450, and an Executive Detail costs R1500, by appointment only. Those prices are the same for cars, bakkies and SUVs, mobile or on site, though high-end cars may cost more after inspection. They include VAT where applicable, and you pay when the work is done.</p>
       </div>
         <figure class="svc-head__pic"><img src="/img/vw-tiguan-r-line-leather-seats-cape-town.webp" alt="Clean black leather front seats inside a Volkswagen Tiguan R-Line" width="1000" height="750" fetchpriority="high" /></figure>
       </div>
@@ -49,7 +49,7 @@
             </tbody>
           </table>
         </div>
-        <p class="prices__why">Every service includes a full interior detail. Signature adds the engine bay. Executive is a different job for the paint: an exterior deep clean, then clay bar and polish. That’s where the step up to R1500 goes.</p>
+        <p class="prices__why">Every service includes a full interior detail. Signature is the deep clean: snow foam, seats and carpets shampooed, wheels, door shuts, dashboard protection, spray wax and the engine bay. Executive is a different job for the paint: an exterior deep clean, then clay bar and polish. That’s where the step up to R1500 goes, and why it is by appointment only.</p>
         <p class="prices__note">Extra charges may apply for added services, difficult conditions, or travel beyond our standard 15km radius from Milnerton. We’ll tell you before we start. Business parks and apartment blocks: <RouterLink to="/business-parks">see how hosting works</RouterLink>.</p>
         <RouterLink class="btn btn--ink" to="/bookings"><FlipLabel text="Book now" /></RouterLink>
       </div>
@@ -87,6 +87,12 @@ const compare = [
   { label: 'Full interior detail: vacuum and surfaces wiped', tiers: [true, true, true] },
   { label: 'Upholstery spot clean', tiers: [true, true, true] },
   { label: 'Leather and fabric conditioning', tiers: [true, true, true] },
+  { label: 'Snow foam pre-wash', tiers: [false, true, true] },
+  { label: 'Seats and carpets shampooed and wet-vacuumed', tiers: [false, true, true] },
+  { label: 'Wheels and rims deep cleaned', tiers: [false, true, true] },
+  { label: 'Door shuts cleaned', tiers: [false, true, true] },
+  { label: 'Dashboard and trim UV protection', tiers: [false, true, true] },
+  { label: 'Spray wax for extra gloss', tiers: [false, true, true] },
   { label: 'Engine bay clean', tiers: [false, true, true] },
   { label: 'Exterior deep clean', tiers: [false, false, true] },
   { label: 'Clay bar treatment and polish', tiers: [false, false, true] },

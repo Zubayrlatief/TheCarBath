@@ -5,8 +5,8 @@
  */
 export const faqPricing = [
   { q: 'How much does a car wash cost at The Car Bath?', a: 'An Essential Wash costs R160. It covers an exterior wash and dry, tyre shine, window cleaning and a full interior detail: a vacuum, all surfaces wiped, an upholstery spot clean, and leather and fabric conditioning.' },
-  { q: 'How much does car detailing cost in Cape Town at The Car Bath?', a: 'The Executive Detail costs R1500, the same for cars, bakkies and SUVs. It includes everything in the Signature Valet, plus an exterior deep clean, clay bar treatment and polish, and engine bay detailing.' },
-  { q: 'What is the difference between a valet and a detail?', a: 'A valet cleans the car, and a detail restores it. Our Signature Valet (R450) is a complete clean, with a full interior detail and an engine bay clean. Our Executive Detail (R1500) adds an exterior deep clean, clay bar treatment and polish.' },
+  { q: 'How much does car detailing cost in Cape Town at The Car Bath?', a: 'The Executive Detail costs R1500, the same for cars, bakkies and SUVs, and is by appointment only: WhatsApp us to arrange it. It includes everything in the Signature Valet, plus an exterior deep clean, clay bar treatment and polish, and engine bay detailing.' },
+  { q: 'What is the difference between a valet and a detail?', a: 'A valet cleans the car, and a detail restores it. Our Signature Valet (R450) is a deep clean: snow foam, seats and carpets shampooed, wheels and door shuts, dashboard protection, spray wax and an engine bay clean. Our Executive Detail (R1500) adds an exterior deep clean, clay bar treatment and polish.' },
   { q: 'Do your prices include VAT?', a: 'Yes, all prices include VAT where applicable. Extra charges may apply for added services, difficult conditions or travel outside our standard service area.' },
   { q: 'Do bakkies and SUVs cost more?', a: 'No. Cars, bakkies and SUVs all pay the same price, for every service. Mobile and on-site bookings cost the same too. The exception is high-end cars: prices for high-end cars may go up after we inspect the car, because of the extra care they need. We’ll tell you the new price before we start.' },
   { q: 'How do I pay?', a: 'Payment is due when the service is finished. We accept cash, card and electronic transfer. Corporate accounts may qualify for credit terms, subject to approval.' },
@@ -31,7 +31,7 @@ export const faqCare = [
   { q: 'Is it safe to have an expensive car washed by you?', a: 'Yes. We use pH-balanced soaps, soft microfibre cloths and gentle methods that help prevent scratches. We never leave your car unattended, every job ends with an inspection, and we carry public liability insurance.' },
   { q: 'Do you do paint correction?', a: 'No, we do not offer paint correction. Our Executive Detail includes a clay bar treatment and a polish for shine only, which is not machine paint correction and does not remove swirl marks or scratches.' },
   { q: 'Do you restore cloudy headlights?', a: 'Yes. We restore cloudy and yellowed headlights. Send us a photo on WhatsApp for a quote.' },
-  { q: 'Do you offer ceramic coating?', a: 'No, we do not offer ceramic coating at the moment. Our Executive Detail polish is for shine only and does not add paint protection.' },
+  { q: 'Do you offer ceramic coating?', a: 'No, we do not offer ceramic coating at the moment. Our spray wax and polish add gloss, not the long-term protection a coating gives.' },
   { q: 'Is The Car Bath well reviewed?', a: 'Yes. The Car Bath has 5.0 stars from 24 Google reviews, as of November 2026, and has been in business for more than 4 years.' },
 ]
 
