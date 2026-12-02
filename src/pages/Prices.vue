@@ -49,7 +49,7 @@
             </tbody>
           </table>
         </div>
-        <p class="prices__why">Every service includes a full interior detail. Signature is the deep clean: snow foam, seats and carpets shampooed, wheels, door shuts, dashboard protection, spray wax and the engine bay. Executive is a different job for the paint: an exterior deep clean, then clay bar and polish. That’s where the step up to R1500 goes, and why it is by appointment only.</p>
+        <p class="prices__why">Every service includes a full interior detail. Signature adds a spray wax for extra gloss and an engine bay clean. Executive is a different job for the paint: an exterior deep clean, then clay bar and polish. That’s where the step up to R1500 goes, and why it is by appointment only.</p>
         <p class="prices__note">Extra charges may apply for added services, difficult conditions, or travel beyond our standard 15km radius from Milnerton. We’ll tell you before we start. Business parks and apartment blocks: <RouterLink to="/business-parks">see how hosting works</RouterLink>.</p>
         <RouterLink class="btn btn--ink" to="/bookings"><FlipLabel text="Book now" /></RouterLink>
       </div>
@@ -87,11 +87,6 @@ const compare = [
   { label: 'Full interior detail: vacuum and surfaces wiped', tiers: [true, true, true] },
   { label: 'Upholstery spot clean', tiers: [true, true, true] },
   { label: 'Leather and fabric conditioning', tiers: [true, true, true] },
-  { label: 'Snow foam pre-wash', tiers: [false, true, true] },
-  { label: 'Seats and carpets shampooed and wet-vacuumed', tiers: [false, true, true] },
-  { label: 'Wheels and rims deep cleaned', tiers: [false, true, true] },
-  { label: 'Door shuts cleaned', tiers: [false, true, true] },
-  { label: 'Dashboard and trim UV protection', tiers: [false, true, true] },
   { label: 'Spray wax for extra gloss', tiers: [false, true, true] },
   { label: 'Engine bay clean', tiers: [false, true, true] },
   { label: 'Exterior deep clean', tiers: [false, false, true] },
