@@ -4,7 +4,7 @@
  * service or the Google listing. Do not add a claim here that has no source.
  */
 export const faqPricing = [
-  { q: 'How much does a car wash cost at The Car Bath?', a: 'An Essential Wash costs R180. It covers an exterior wash and dry, tyre shine, window cleaning and a full interior detail: a vacuum, all surfaces wiped, an upholstery spot clean, and leather and fabric conditioning.' },
+  { q: 'How much does a car wash cost at The Car Bath?', a: 'An Essential Wash costs R160. It covers an exterior wash and dry, tyre shine, window cleaning and a full interior detail: a vacuum, all surfaces wiped, an upholstery spot clean, and leather and fabric conditioning.' },
   { q: 'How much does car detailing cost in Cape Town at The Car Bath?', a: 'The Executive Detail costs R1500, the same for cars, bakkies and SUVs. It includes everything in the Signature Valet, plus an exterior deep clean, clay bar treatment and polish, and engine bay detailing.' },
   { q: 'What is the difference between a valet and a detail?', a: 'A valet cleans the car, and a detail restores it. Our Signature Valet (R450) is a complete clean, with a full interior detail and an engine bay clean. Our Executive Detail (R1500) adds an exterior deep clean, clay bar treatment and polish.' },
   { q: 'Do your prices include VAT?', a: 'Yes, all prices include VAT where applicable. Extra charges may apply for added services, difficult conditions or travel outside our standard service area.' },

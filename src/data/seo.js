@@ -11,7 +11,7 @@ export const OG_IMAGE = `${SITE}/img/og-the-car-bath.jpg`
 export const pages = {
   '/': {
     title: 'Mobile & On-Site Car Detailing, Cape Town | The Car Bath',
-    description: 'Mobile car wash and detailing at your home or office, or on site at your business park or block in Cape Town. From R180. 5.0 stars from 24 Google reviews.',
+    description: 'Mobile car wash and detailing at your home or office, or on site at your business park or block in Cape Town. From R160. 5.0 stars from 24 Google reviews.',
     crumb: 'Home',
     image: '/img/hero-bmw-x6m-matte-black.webp',
     imageSrcset: '/img/hero-bmw-x6m-matte-black-600.webp 600w, /img/hero-bmw-x6m-matte-black.webp 896w',
@@ -19,12 +19,12 @@ export const pages = {
   },
   '/auto-detailing': {
     title: 'Car Detailing in Cape Town, Mobile or On Site | The Car Bath',
-    description: 'Car detailing in Cape Town, at your home, office or business park. Essential Wash R180, Signature Valet R450, Executive Detail R1500, the same for cars, bakkies and SUVs.',
+    description: 'Car detailing in Cape Town, at your home, office or business park. Essential Wash R160, Signature Valet R450, Executive Detail R1500, the same for cars, bakkies and SUVs.',
     crumb: 'Auto detailing',
   },
   '/mobile-car-wash-cape-town': {
     title: 'Mobile Car Wash in Cape Town, We Come to You | The Car Bath',
-    description: 'A mobile car wash that comes to your home or office in Cape Town. We bring our own water. From R180 for any car, bakkie or SUV. 5.0 stars on Google.',
+    description: 'A mobile car wash that comes to your home or office in Cape Town. We bring our own water. From R160 for any car, bakkie or SUV. 5.0 stars on Google.',
     crumb: 'Mobile car wash',
   },
   '/headlight-restoration-cape-town': {
@@ -39,7 +39,7 @@ export const pages = {
   },
   '/prices': {
     title: 'Car Wash & Detailing Prices in Cape Town | The Car Bath',
-    description: 'Essential Wash R180, Signature Valet R450, Executive Detail R1500, the same for cars, bakkies and SUVs, mobile or on site. Prices include VAT where applicable.',
+    description: 'Essential Wash R160, Signature Valet R450, Executive Detail R1500, the same for cars, bakkies and SUVs, mobile or on site. Prices include VAT where applicable.',
     crumb: 'Prices',
   },
   '/faq': {
@@ -94,7 +94,7 @@ export const business = {
   email: contact.email,
   image: OG_IMAGE,
   logo: `${SITE}/img/logo-512.png`,
-  priceRange: 'R180 to R1500',
+  priceRange: 'R160 to R1500',
   openingHoursSpecification: [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Saturday', opens: '09:00', closes: '18:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Sunday', opens: '10:00', closes: '18:00' },

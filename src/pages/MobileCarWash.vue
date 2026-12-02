@@ -2,7 +2,7 @@
   <ServicePage
     crumb="Mobile car wash"
     title="A mobile car wash in Cape Town that comes to you."
-    answer="Our mobile service washes and details your car at your home or office in Cape Town, at a time you book. We bring our own water. An Essential Wash costs R180, whether it’s a car, bakkie or SUV."
+    answer="Our mobile service washes and details your car at your home or office in Cape Town, at a time you book. We bring our own water. An Essential Wash costs R160, whether it’s a car, bakkie or SUV."
     image="/img/bmw-m340i-rear-sunshine-cape-town.webp"
     alt="Rear light and glossy white paint of a BMW M340i in Cape Town sunshine"
     :faq="faq"
@@ -56,7 +56,7 @@ const faq = [faqService[0], faqService[1], faqService[2], faqService[5], faqPric
 
 useSeo('/mobile-car-wash-cape-town', {
   schema: [
-    serviceSchema({ path: '/mobile-car-wash-cape-town', name: 'Mobile car wash in Cape Town', serviceType: 'Mobile car wash', description: pages['/mobile-car-wash-cape-town'].description, amount: 180 }),
+    serviceSchema({ path: '/mobile-car-wash-cape-town', name: 'Mobile car wash in Cape Town', serviceType: 'Mobile car wash', description: pages['/mobile-car-wash-cape-town'].description, amount: 160 }),
     faqSchema(faq),
   ],
 })
