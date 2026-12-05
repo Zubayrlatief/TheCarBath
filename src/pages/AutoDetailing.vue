@@ -14,6 +14,7 @@
           <p class="tier__price">
             <span>{{ current.name }}</span>
             <FlipPrice :value="current.priceLabel" class="tier__amount" />
+            <span class="tier__alt">{{ sizeNote(current) }}</span>
           </p>
         </div>
         <div id="tier-panel" class="tier__panel" role="tabpanel" :aria-labelledby="`tier-${current.id}`">
@@ -52,12 +53,12 @@
             <tr v-for="s in services" :key="s.id">
               <th scope="row">{{ s.name }}</th>
               <td>{{ s.line }}</td>
-              <td class="price-table__price"><FlipPrice :value="s.priceLabel" /></td>
+              <td class="price-table__price"><FlipPrice :value="s.priceLabel" /><small class="price-alt">{{ sizeNote(s) }}</small></td>
             </tr>
           </tbody>
         </table>
         <p class="prices__note">{{ highEndNote }}</p>
-        <p class="prices__links">Also by quote: <RouterLink to="/headlight-restoration-cape-town">headlight restoration</RouterLink>. Every price is the same for cars, bakkies and SUVs. Choose <RouterLink to="/mobile-car-wash-cape-town">mobile</RouterLink> or <RouterLink to="/business-parks">on site</RouterLink>.</p>
+        <p class="prices__links">Also by quote: <RouterLink to="/headlight-restoration-cape-town">headlight restoration</RouterLink>. Every price is the same <RouterLink to="/mobile-car-wash-cape-town">mobile</RouterLink> or <RouterLink to="/business-parks">on site</RouterLink>.</p>
       </div>
     </section>
     <ProofStrip />
@@ -105,7 +106,7 @@ import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { faqCare, faqPricing, faqService } from '../data/faq'
 import { faqSchema, pages, serviceSchema } from '../data/seo'
-import { contact, services, highEndNote } from '../data/site'
+import { contact, services, sizeNote, highEndNote } from '../data/site'
 
 const root = useChoreography()
 const faq = [faqPricing[1], faqPricing[2], faqPricing[4], faqService[0], faqCare[1], faqCare[4]]

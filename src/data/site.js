@@ -16,6 +16,16 @@ export const highEndNote = 'Prices for high-end cars may go up after we inspect 
 
 export const rating = { score: '5.0', count: 24 }
 
+/**
+ * A wash or a valet costs more on an SUV or bakkie (suvLabel, suvAmount). The Executive Detail
+ * is one price for any car, so it has neither. The booking server holds the same prices
+ * (TheCarBath_mail, lib/services.js): change both together.
+ */
+export const sizes = [
+  { id: 'car', name: 'Car', line: 'Hatchback, sedan or coupé.' },
+  { id: 'suv', name: 'SUV or bakkie', line: 'Any SUV or bakkie.' },
+]
+
 export const services = [
   {
     id: 'essential-wash',
@@ -24,10 +34,12 @@ export const services = [
     price: 'R160',
     priceLabel: 'R160',
     amount: 160,
+    suvLabel: 'R200',
+    suvAmount: 200,
     image: '/img/golf-gti-front-carport-cape-town.webp',
     alt: 'White Volkswagen Golf GTI under a carport, low front view of its glossy bonnet and red-striped headlight',
     line: 'Quick and affordable, for weekly or biweekly bookings.',
-    includes: ['Exterior wash and dry', 'Tyre shine', 'Window cleaning', 'Full interior detail: vacuum, all surfaces wiped, upholstery spot clean, leather and fabric conditioning'],
+    includes: ['Hand wash and dry', 'Wheels cleaned and tyre shine', 'Windows and mirrors, inside and out', 'Vacuum: seats, carpets, mats and boot', 'Dashboard, console and door panels wiped'],
   },
   {
     id: 'signature-valet',
@@ -36,10 +48,12 @@ export const services = [
     price: 'R450',
     priceLabel: 'R450',
     amount: 450,
+    suvLabel: 'R650',
+    suvAmount: 650,
     image: '/img/bmw-m340i-interior-cape-town.webp',
     alt: 'Steering wheel, console and leather seat inside a BMW M340i',
     line: 'A complete clean with a spray wax finish, for biweekly or monthly bookings.',
-    includes: ['Everything in the Essential Wash', 'Spray wax for extra gloss', 'Engine bay clean'],
+    includes: ['Everything in the Essential Wash', 'Spray wax for extra gloss', 'Engine bay clean', 'Stains on seats and carpets spot cleaned', 'Leather seats conditioned'],
   },
   {
     id: 'executive-detail',
@@ -50,9 +64,9 @@ export const services = [
     amount: 1500,
     image: '/img/bmw-x6m-matte-black-front.webp',
     alt: 'Matte black BMW X6 M under a carport, front view of its grille and headlight',
-    line: 'Clay bar and polish for the paint, for occasional use. By appointment only.',
+    line: 'Clay bar and hand polish for the paint, for occasional use. By appointment only.',
     byAppointment: true,
-    includes: ['Everything in the Signature Valet', 'Exterior deep clean', 'Clay bar treatment and polish, for shine (not paint correction)', 'Engine bay detailing'],
+    includes: ['Everything in the Signature Valet', 'Clay bar treatment, so the paint feels smooth', 'Hand polish for shine (not paint correction)'],
   },
 ]
 
@@ -83,6 +97,18 @@ export const care = [
   { title: 'Covered', text: 'We carry public liability insurance and take every precaution with your finish, wheels and interior.' },
 ]
 
-/** A service's inclusions as one readable sentence. */
+/** A service's inclusions as one readable sentence. Semicolons, because some items hold commas. */
 export const includesSentence = (service) =>
-  service.includes.map((item, i) => (i === 0 || item.startsWith('Essential') ? item : item.charAt(0).toLowerCase() + item.slice(1))).join(', ')
+  service.includes.map((item, i) => (i === 0 || item.startsWith('Essential') ? item : item.charAt(0).toLowerCase() + item.slice(1))).join('; ')
+
+/** The price of a service for one size of vehicle: 'R200' for an SUV where it differs, else the one price. */
+export const priceFor = (service, size) => (size === 'suv' && service.suvLabel ? service.suvLabel : service.priceLabel)
+
+/** The short price for a card or a heading: 'From R160' where the size changes it, else 'R1500'. */
+export const fromLabel = (service) => (service.suvLabel ? `From ${service.priceLabel}` : service.priceLabel)
+
+/** The line under a price: what an SUV or bakkie pays, or that one price covers every car. */
+export const sizeNote = (service) => (service.suvLabel ? `SUVs and bakkies ${service.suvLabel}` : 'Any car')
+
+/** A price in running text: 'R160 (SUVs and bakkies R200)', or 'R1500' alone. */
+export const priceInText = (service) => (service.suvLabel ? `${service.priceLabel} (SUVs and bakkies ${service.suvLabel})` : service.priceLabel)

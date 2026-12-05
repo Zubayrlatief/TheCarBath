@@ -19,12 +19,12 @@ export const pages = {
   },
   '/auto-detailing': {
     title: 'Car Detailing in Cape Town, Mobile or On Site | The Car Bath',
-    description: 'Car detailing in Cape Town, at your home, office or business park. Essential Wash R160, Signature Valet R450, Executive Detail R1500, the same for cars, bakkies and SUVs.',
+    description: 'Car detailing in Cape Town, at your home, office or business park. Essential Wash from R160, Signature Valet from R450, Executive Detail R1500 by appointment.',
     crumb: 'Auto detailing',
   },
   '/mobile-car-wash-cape-town': {
     title: 'Mobile Car Wash in Cape Town, We Come to You | The Car Bath',
-    description: 'A mobile car wash that comes to your home or office in Cape Town. We bring our own water. From R160 for any car, bakkie or SUV. 5.0 stars on Google.',
+    description: 'A mobile car wash that comes to your home or office in Cape Town. We bring our own water. R160 for a car, R200 for an SUV or bakkie. 5.0 stars on Google.',
     crumb: 'Mobile car wash',
   },
   '/headlight-restoration-cape-town': {
@@ -39,7 +39,7 @@ export const pages = {
   },
   '/prices': {
     title: 'Car Wash & Detailing Prices in Cape Town | The Car Bath',
-    description: 'Essential Wash R160, Signature Valet R450, Executive Detail R1500, the same for cars, bakkies and SUVs, mobile or on site. Prices include VAT where applicable.',
+    description: 'Essential Wash R160 (SUVs and bakkies R200), Signature Valet R450 (SUVs and bakkies R650), Executive Detail R1500 for any car. The same mobile or on site.',
     crumb: 'Prices',
   },
   '/faq': {
@@ -49,7 +49,7 @@ export const pages = {
   },
   '/our-work': {
     title: 'Our Work: Cars We Detailed in Cape Town | The Car Bath',
-    description: 'Clips and photos of cars we washed and detailed in Cape Town in November 2026: a BMW M340i, a VW Golf GTI and a VW Tiguan R-Line. Same price for every car.',
+    description: 'Clips and photos of cars we washed and detailed in Cape Town in November 2026: a BMW M340i, a VW Golf GTI and a VW Tiguan R-Line. Washes from R160.',
     crumb: 'Our work',
   },
   '/about': {
@@ -72,8 +72,9 @@ export const notFound = {
 const serviceOffers = services.map((s) => ({
   '@type': 'Offer',
   priceCurrency: 'ZAR',
-  ...(s.fromPrice
-    ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.amount, priceCurrency: 'ZAR' } }
+  // A wash or a valet runs from the car price to the SUV and bakkie price.
+  ...(s.suvAmount
+    ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.amount, maxPrice: s.suvAmount, priceCurrency: 'ZAR' } }
     : { price: s.amount }),
   itemOffered: { '@type': 'Service', name: s.name, description: s.line },
 }))

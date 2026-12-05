@@ -5,7 +5,7 @@
         <div>
         <nav class="crumbs" aria-label="Breadcrumb"><RouterLink to="/">Home</RouterLink> <span aria-hidden="true">/</span> <span aria-current="page">Prices</span></nav>
         <h1 class="quiet svc-head__title" data-snap>Car wash and detailing prices in Cape Town.</h1>
-        <p class="lead svc-head__answer" data-rise>An Essential Wash costs R160, a Signature Valet costs R450, and an Executive Detail costs R1500, by appointment only. Those prices are the same for cars, bakkies and SUVs, mobile or on site, though high-end cars may cost more after inspection. They include VAT where applicable, and you pay when the work is done.</p>
+        <p class="lead svc-head__answer" data-rise>An Essential Wash costs R160 for a car and R200 for an SUV or bakkie. A Signature Valet costs R450 for a car and R650 for an SUV or bakkie. An Executive Detail costs R1500 for any car, by appointment only. Prices are the same mobile or on site, though high-end cars may cost more after inspection. They include VAT where applicable, and you pay when the work is done.</p>
       </div>
         <figure class="svc-head__pic"><img src="/img/vw-tiguan-r-line-leather-seats-cape-town.webp" alt="Clean black leather front seats inside a Volkswagen Tiguan R-Line" width="1000" height="750" fetchpriority="high" /></figure>
       </div>
@@ -21,7 +21,7 @@
             <tr v-for="s in services" :key="s.id">
               <th scope="row">{{ s.name }}</th>
               <td>{{ s.line }}</td>
-              <td class="price-table__price">{{ s.priceLabel }}</td>
+              <td class="price-table__price">{{ s.priceLabel }}<small class="price-alt">{{ sizeNote(s) }}</small></td>
             </tr>
             <tr>
               <th scope="row"><RouterLink to="/headlight-restoration-cape-town">Headlight restoration</RouterLink></th>
@@ -36,7 +36,7 @@
           <table class="compare">
             <caption class="sr-only">What each service includes</caption>
             <thead>
-              <tr><th scope="col">Included</th><th v-for="s in services" :key="s.id" scope="col">{{ s.tab }}<span>{{ s.priceLabel }}</span></th></tr>
+              <tr><th scope="col">Included</th><th v-for="s in services" :key="s.id" scope="col">{{ s.tab }}<span>{{ fromLabel(s) }}</span></th></tr>
             </thead>
             <tbody>
               <tr v-for="row in compare" :key="row.label">
@@ -49,7 +49,7 @@
             </tbody>
           </table>
         </div>
-        <p class="prices__why">Every service includes a full interior detail. Signature adds a spray wax for extra gloss and an engine bay clean. Executive is a different job for the paint: an exterior deep clean, then clay bar and polish. That’s where the step up to R1500 goes, and why it is by appointment only.</p>
+        <p class="prices__why">Every service is a full wash, inside and out. Signature adds a spray wax for extra gloss, an engine bay clean, a spot clean of stains on the seats and carpets, and leather conditioning. Executive is a different job for the paint: a clay bar treatment, then a polish by hand. That’s where the step up to R1500 goes, and why it is by appointment only.</p>
         <p class="prices__note">Extra charges may apply for added services, difficult conditions, or travel beyond our standard 15km radius from Milnerton. We’ll tell you before we start. Business parks and apartment blocks: <RouterLink to="/business-parks">see how hosting works</RouterLink>.</p>
         <RouterLink class="btn btn--ink" to="/bookings"><FlipLabel text="Book now" /></RouterLink>
       </div>
@@ -76,22 +76,16 @@ import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { faqPricing } from '../data/faq'
 import { faqSchema } from '../data/seo'
-import { includesSentence, services, highEndNote } from '../data/site'
+import { fromLabel, services, sizeNote, highEndNote } from '../data/site'
 
 const root = useChoreography()
 
 // One row per thing the customer gets; each column is Essential, Signature, Executive.
-const compare = [
-  { label: 'Exterior wash and dry', tiers: [true, true, true] },
-  { label: 'Tyre shine and window cleaning', tiers: [true, true, true] },
-  { label: 'Full interior detail: vacuum and surfaces wiped', tiers: [true, true, true] },
-  { label: 'Upholstery spot clean', tiers: [true, true, true] },
-  { label: 'Leather and fabric conditioning', tiers: [true, true, true] },
-  { label: 'Spray wax for extra gloss', tiers: [false, true, true] },
-  { label: 'Engine bay clean', tiers: [false, true, true] },
-  { label: 'Exterior deep clean', tiers: [false, false, true] },
-  { label: 'Clay bar treatment and polish', tiers: [false, false, true] },
-  { label: 'Engine bay detailing', tiers: [false, false, true] },
-]
+// Each service lists what it adds to the one before it ('Everything in the ...'), so a row
+// is ticked for the service that adds it and for every service after that one.
+const compare = services.flatMap((service, at) =>
+  service.includes
+    .filter((item) => !item.startsWith('Everything in'))
+    .map((label) => ({ label, tiers: services.map((_, i) => i >= at) })))
 useSeo('/prices', { schema: [faqSchema(faqPricing)] })
 </script>

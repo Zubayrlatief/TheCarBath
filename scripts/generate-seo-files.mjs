@@ -2,7 +2,7 @@
 // from the same page list the site's head tags use, so they cannot drift apart.
 import { writeFileSync } from 'node:fs'
 import { pages, SITE } from '../src/data/seo.js'
-import { contact, includesSentence, rating, services } from '../src/data/site.js'
+import { contact, includesSentence, priceInText, rating, services } from '../src/data/site.js'
 
 const today = new Date().toISOString().slice(0, 10)
 const priority = { '/': '1.0', '/bookings': '0.9', '/auto-detailing': '0.9', '/mobile-car-wash-cape-town': '0.9', '/prices': '0.8', '/our-work': '0.8' }
@@ -38,11 +38,11 @@ writeFileSync('public/llms.txt', `# The Car Bath
 
 ## Key facts
 
-${services.map((s) => `- ${s.name}: ${s.priceLabel}${s.byAppointment ? ', by appointment only' : ''}. ${includesSentence(s)}.`).join('\n')}
+${services.map((s) => `- ${s.name}: ${priceInText(s)}${s.suvLabel ? '' : ' for any car'}${s.byAppointment ? ', by appointment only' : ''}. ${includesSentence(s)}.`).join('\n')}
 - Headlight restoration: priced by quote.
 - Paint correction: not offered.
 - Ceramic coating: not offered.
-- Prices are the same for cars, bakkies and SUVs, mobile or on site. Prices for high-end cars may go up after we inspect the car, because of the extra care they need. We’ll tell you the new price before we start.
+- SUVs and bakkies cost more for a wash or a valet, as shown above. Prices are the same mobile or on site. Prices for high-end cars may go up after we inspect the car, because of the extra care they need. We’ll tell you the new price before we start.
 - Hours: ${contact.hours}. Closed Monday to Friday. One car at a time. No walk-ins. Online bookings are confirmed instantly by email, with a reminder the evening before.
 - Service area: 15km from Milnerton as standard; also Woodstock and Frere Estate. Further areas may carry a travel charge.
 - Payment: cash, card or electronic transfer on completion.

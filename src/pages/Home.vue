@@ -26,7 +26,7 @@
       <section class="doors chapter-white">
         <div class="wrap doors__head">
           <h2 class="quiet" data-snap>Mobile or on site. You choose.</h2>
-          <p class="lead">The same services and the same prices, for any car, bakkie or SUV.</p>
+          <p class="lead">The same services and the same prices, whichever you choose.</p>
         </div>
         <div class="doors__grid">
           <RouterLink class="door door--teal" to="/mobile-car-wash-cape-town">
@@ -73,7 +73,7 @@
           <img :src="s.image" :alt="s.alt" width="1000" height="750" loading="lazy" />
           <span class="panel__copy">
             <span class="panel__title">{{ s.name }}</span>
-            <span class="panel__line">{{ s.line }} <b>{{ s.priceLabel }}</b></span>
+            <span class="panel__line">{{ s.line }} <b>{{ fromLabel(s) }}</b></span>
             <span class="arrow-link"><FlipLabel text="Enter" /><Arrow /></span>
           </span>
         </RouterLink>
@@ -143,7 +143,7 @@ import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { faqHome } from '../data/faq'
 import { faqSchema } from '../data/seo'
-import { contact, care, rating, services } from '../data/site'
+import { contact, care, fromLabel, rating, services } from '../data/site'
 
 const root = useChoreography()
 useSeo('/', { schema: [faqSchema(faqHome)] })

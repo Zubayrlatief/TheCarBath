@@ -25,7 +25,7 @@
         <div class="wrap care__grid">
           <h2 class="quiet" data-snap>Work or live at a park we visit?</h2>
           <div>
-            <p class="lead">Book for your property’s set day and leave the car in its bay. It’s the same price as our mobile service, for any car, bakkie or SUV.</p>
+            <p class="lead">Book for your property’s set day and leave the car in its bay. It’s the same price as our mobile service.</p>
             <p class="svc-block__more"><RouterLink class="btn btn--ink" to="/bookings?mode=onsite"><FlipLabel text="Book on site" /></RouterLink></p>
             <p class="svc-block__more">Not at a business park? <RouterLink to="/mobile-car-wash-cape-town">Our mobile service comes to you</RouterLink>.</p>
           </div>

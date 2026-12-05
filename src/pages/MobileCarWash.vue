@@ -2,7 +2,7 @@
   <ServicePage
     crumb="Mobile car wash"
     title="A mobile car wash in Cape Town that comes to you."
-    answer="Our mobile service washes and details your car at your home or office in Cape Town, at a time you book. We bring our own water. An Essential Wash costs R160, whether it’s a car, bakkie or SUV."
+    answer="Our mobile service washes and details your car at your home or office in Cape Town, at a time you book. We bring our own water. An Essential Wash costs R160 for a car and R200 for an SUV or bakkie."
     image="/img/bmw-m340i-rear-sunshine-cape-town.webp"
     alt="Rear light and glossy white paint of a BMW M340i in Cape Town sunshine"
     :faq="faq"
@@ -14,7 +14,7 @@
       <div class="wrap care__grid">
         <h2 class="quiet" data-snap>Three levels, all at your door.</h2>
         <ul class="ring-list" data-rows>
-          <li v-for="s in services" :key="s.id"><RingBullet /><span><strong>{{ s.name }}, {{ s.priceLabel }}</strong> {{ includesSentence(s) }}.</span></li>
+          <li v-for="s in services" :key="s.id"><RingBullet /><span><strong>{{ s.name }}, {{ priceInText(s) }}.</strong> {{ includesSentence(s) }}.</span></li>
         </ul>
       </div>
     </section>
@@ -50,13 +50,13 @@ import ServicePage from '../components/ServicePage.vue'
 import { useSeo } from '../composables/useSeo'
 import { faqCare, faqPricing, faqService } from '../data/faq'
 import { faqSchema, pages, serviceSchema } from '../data/seo'
-import { includesSentence, services } from '../data/site'
+import { includesSentence, priceInText, services } from '../data/site'
 
 const faq = [faqService[0], faqService[1], faqService[2], faqService[5], faqPricing[4], faqPricing[0], faqService[6], faqCare[1]]
 
 useSeo('/mobile-car-wash-cape-town', {
   schema: [
-    serviceSchema({ path: '/mobile-car-wash-cape-town', name: 'Mobile car wash in Cape Town', serviceType: 'Mobile car wash', description: pages['/mobile-car-wash-cape-town'].description, amount: 160 }),
+    serviceSchema({ path: '/mobile-car-wash-cape-town', name: 'Mobile car wash in Cape Town', serviceType: 'Mobile car wash', description: pages['/mobile-car-wash-cape-town'].description, amount: 160, fromPrice: true }),
     faqSchema(faq),
   ],
 })

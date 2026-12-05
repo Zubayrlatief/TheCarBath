@@ -31,7 +31,7 @@
       <div class="wrap care__grid">
         <h2 class="quiet" data-snap>Which cars do you work on?</h2>
         <div>
-          <p class="lead">Any car, bakkie or SUV, from a hatchback like the Golf to an SUV like the Tiguan. The price is the same for all of them: {{ services.map((s) => `${s.name} ${s.priceLabel}`).join(', ') }}, at your home or office, at your business park, or at our bay by appointment.</p>
+          <p class="lead">Any car, bakkie or SUV, from a hatchback like the Golf to an SUV like the Tiguan: {{ services.map((s) => `${s.name} ${priceInText(s)}`).join(', ') }}. The price is the same at your home or office, at your business park, or at our bay by appointment.</p>
           <p>{{ highEndNote }}</p>
           <RouterLink class="arrow-link" to="/prices"><FlipLabel text="See what each service includes" /><Arrow /></RouterLink>
         </div>
@@ -50,7 +50,7 @@ import ReelRow from '../components/ReelRow.vue'
 import WorkReel from '../components/WorkReel.vue'
 import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
-import { highEndNote, services } from '../data/site'
+import { highEndNote, priceInText, services } from '../data/site'
 import { cars, workSchema } from '../data/work'
 
 const root = useChoreography()

@@ -20,14 +20,26 @@
 
       <form v-else class="wrap book__grid" novalidate @submit.prevent="handleSubmit">
         <div class="book__form">
+          <fieldset id="step-size" class="step" :class="{ 'is-missing': show('size') }">
+            <legend class="book__legend"><span class="step__n">1</span> What are we washing?</legend>
+            <div class="svc-list svc-list--pair">
+              <label v-for="z in sizes" :key="z.id" class="svc svc--mode" :class="{ 'is-on': form.vehicleSize === z.id }">
+                <input v-model="form.vehicleSize" type="radio" name="vehicleSize" :value="z.id" />
+                <span class="svc__name">{{ z.name }}</span>
+                <span class="svc__line">{{ z.line }}</span>
+              </label>
+            </div>
+            <p v-if="show('size')" class="step__error">Choose a car, or an SUV or bakkie.</p>
+          </fieldset>
+
           <fieldset id="step-service" class="step" :class="{ 'is-missing': show('service') }">
-            <legend class="book__legend"><span class="step__n">1</span> Which service?</legend>
+            <legend class="book__legend"><span class="step__n">2</span> Which service?</legend>
             <div class="svc-list">
               <label v-for="s in bookable" :key="s.id" class="svc" :class="{ 'is-on': form.service === s.id }">
                 <input v-model="form.service" type="radio" name="service" :value="s.id" />
                 <span class="svc__name">{{ s.name }}</span>
                 <span class="svc__line">{{ s.includes.slice(0, 2).join('. ') }}.</span>
-                <span class="svc__price">{{ s.priceLabel }}</span>
+                <span class="svc__price"><small v-if="!form.vehicleSize && s.suvLabel">From</small>{{ priceFor(s, form.vehicleSize) }}</span>
               </label>
             </div>
             <p class="field-note book__exec">The Executive Detail is by appointment only. <a :href="executiveWhatsApp" target="_blank" rel="noopener">WhatsApp us</a> to arrange it.</p>
@@ -35,7 +47,7 @@
           </fieldset>
 
           <fieldset id="step-where" class="step" :class="{ 'is-missing': show('mode') || show('place') }">
-            <legend class="book__legend"><span class="step__n">2</span> Where is the car?</legend>
+            <legend class="book__legend"><span class="step__n">3</span> Where is the car?</legend>
             <div class="svc-list">
               <label v-for="m in modes" :key="m.id" class="svc svc--mode" :class="{ 'is-on': mode === m.id }">
                 <input v-model="mode" type="radio" name="mode" :value="m.id" />
@@ -57,7 +69,7 @@
           </fieldset>
 
           <fieldset id="step-when" class="step" :class="{ 'is-missing': show('date') || show('time') }">
-            <legend class="book__legend"><span class="step__n">3</span> When?</legend>
+            <legend class="book__legend"><span class="step__n">4</span> When?</legend>
             <p class="field-note book__hours">We're open {{ hoursText }}. One car at a time, so a booked time disappears for everyone else.</p>
             <p id="day-label" class="book__label">Day</p>
             <div class="times days" role="radiogroup" aria-labelledby="day-label">
@@ -78,7 +90,7 @@
           </fieldset>
 
           <fieldset id="step-you" class="step" :class="{ 'is-missing': show('you') }">
-            <legend class="book__legend"><span class="step__n">4</span> Your details</legend>
+            <legend class="book__legend"><span class="step__n">5</span> Your details</legend>
             <div class="field-row">
               <div class="field" :class="{ 'is-missing': show('firstName') }"><label for="firstName">First name</label><input id="firstName" v-model="form.firstName" type="text" autocomplete="given-name" /></div>
               <div class="field" :class="{ 'is-missing': show('lastName') }"><label for="lastName">Last name</label><input id="lastName" v-model="form.lastName" type="text" autocomplete="family-name" /></div>
@@ -102,6 +114,7 @@
           <p class="book__summary-title">{{ serviceName }}</p>
           <FlipPrice v-if="servicePrice" :value="servicePrice" class="book__summary-price" :on-view="false" />
           <dl>
+            <div><dt>Vehicle</dt><dd>{{ sizeName }}</dd></div>
             <div><dt>Where</dt><dd>{{ mode ? locationName : 'Not chosen yet' }}</dd></div>
             <div><dt>When</dt><dd>{{ whenText }}</dd></div>
           </dl>
@@ -126,7 +139,7 @@ import FlipLabel from '../components/FlipLabel.vue'
 import FlipPrice from '../components/FlipPrice.vue'
 import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
-import { contact, services, highEndNote } from '../data/site'
+import { contact, priceFor, services, sizes, highEndNote } from '../data/site'
 import { hoursText, nextOpenDays, slotsFor } from '../data/hours'
 
 const API = 'https://thecarbath-mail.vercel.app/api'
@@ -136,6 +149,7 @@ useSeo('/bookings')
 const route = useRoute()
 
 const blank = () => ({
+  vehicleSize: '',
   service: '',
   businessPark: '',
   customBusinessPark: '',
@@ -229,7 +243,9 @@ const tried = ref(false)
 
 const chosen = computed(() => services.find((s) => s.id === form.service))
 const serviceName = computed(() => chosen.value?.name ?? 'Choose a service')
-const servicePrice = computed(() => chosen.value?.priceLabel ?? '')
+// The price waits for the size of the vehicle, because an SUV or bakkie pays more for a wash or a valet.
+const servicePrice = computed(() => (chosen.value && form.vehicleSize ? priceFor(chosen.value, form.vehicleSize) : ''))
+const sizeName = computed(() => sizes.find((z) => z.id === form.vehicleSize)?.name ?? 'Not chosen yet')
 
 const locationName = computed(() => {
   if (form.businessPark === 'other') return form.customBusinessPark || 'Your business park or block'
@@ -252,6 +268,7 @@ const whenText = computed(() => {
 const YOU = ['firstName', 'lastName', 'phone', 'email', 'vehicleMake']
 const missing = computed(() => {
   const out = []
+  if (!form.vehicleSize) out.push('size')
   if (!form.service) out.push('service')
   if (!mode.value) out.push('mode')
   else if ((form.businessPark === 'other' && !form.customBusinessPark) || (form.businessPark === 'private' && !form.privateLocation)) out.push('place')
@@ -262,7 +279,7 @@ const missing = computed(() => {
   return out
 })
 const show = (key) => tried.value && (key === 'you' ? YOU.some((k) => missing.value.includes(k)) : missing.value.includes(key))
-const STEP = { service: 'step-service', mode: 'step-where', place: 'step-where', date: 'step-when', time: 'step-when', agree: 'agree' }
+const STEP = { size: 'step-size', service: 'step-service', mode: 'step-where', place: 'step-where', date: 'step-when', time: 'step-when', agree: 'agree' }
 
 function jumpToFirstGap() {
   const key = missing.value[0]

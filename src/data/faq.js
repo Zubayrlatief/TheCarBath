@@ -4,11 +4,11 @@
  * service or the Google listing. Do not add a claim here that has no source.
  */
 export const faqPricing = [
-  { q: 'How much does a car wash cost at The Car Bath?', a: 'An Essential Wash costs R160. It covers an exterior wash and dry, tyre shine, window cleaning and a full interior detail: a vacuum, all surfaces wiped, an upholstery spot clean, and leather and fabric conditioning.' },
-  { q: 'How much does car detailing cost in Cape Town at The Car Bath?', a: 'The Executive Detail costs R1500, the same for cars, bakkies and SUVs, and is by appointment only: WhatsApp us to arrange it. It includes everything in the Signature Valet, plus an exterior deep clean, clay bar treatment and polish, and engine bay detailing.' },
-  { q: 'What is the difference between a valet and a detail?', a: 'A valet cleans the car, and a detail restores it. Our Signature Valet (R450) is a complete clean, with a full interior detail, a spray wax for extra gloss and an engine bay clean. Our Executive Detail (R1500) adds an exterior deep clean, clay bar treatment and polish.' },
+  { q: 'How much does a car wash cost at The Car Bath?', a: 'An Essential Wash costs R160 for a car and R200 for an SUV or bakkie. It is a full wash inside and out: a hand wash and dry, the wheels cleaned and tyre shine, the windows and mirrors, a vacuum of the seats, carpets, mats and boot, and the dashboard, console and door panels wiped.' },
+  { q: 'How much does car detailing cost in Cape Town at The Car Bath?', a: 'The Executive Detail costs R1500 for any car, bakkie or SUV, and is by appointment only: WhatsApp us to arrange it. It includes everything in the Signature Valet, plus a clay bar treatment and a hand polish.' },
+  { q: 'What is the difference between a valet and a detail?', a: 'A valet cleans the car, and a detail restores it. Our Signature Valet (R450 for a car, R650 for an SUV or bakkie) is a complete clean: a full wash inside and out, a spray wax for extra gloss, an engine bay clean, a spot clean of stains on the seats and carpets, and leather conditioning. Our Executive Detail (R1500) adds a clay bar treatment and a hand polish.' },
   { q: 'Do your prices include VAT?', a: 'Yes, all prices include VAT where applicable. Extra charges may apply for added services, difficult conditions or travel outside our standard service area.' },
-  { q: 'Do bakkies and SUVs cost more?', a: 'No. Cars, bakkies and SUVs all pay the same price, for every service. Mobile and on-site bookings cost the same too. The exception is high-end cars: prices for high-end cars may go up after we inspect the car, because of the extra care they need. We’ll tell you the new price before we start.' },
+  { q: 'Do bakkies and SUVs cost more?', a: 'Yes, for a wash or a valet. An Essential Wash costs R160 for a car and R200 for an SUV or bakkie. A Signature Valet costs R450 for a car and R650 for an SUV or bakkie. The Executive Detail costs R1500 for any car. Mobile and on-site bookings cost the same. Prices for high-end cars may go up after we inspect the car, because of the extra care they need, and we’ll tell you the new price before we start.' },
   { q: 'How do I pay?', a: 'Payment is due when the service is finished. We accept cash, card and electronic transfer. Corporate accounts may qualify for credit terms, subject to approval.' },
 ]
 
@@ -29,7 +29,7 @@ export const faqService = [
 export const faqCare = [
   { q: 'Are you insured?', a: 'Yes. The Car Bath carries public liability insurance.' },
   { q: 'Is it safe to have an expensive car washed by you?', a: 'Yes. We use pH-balanced soaps, soft microfibre cloths and gentle methods that help prevent scratches. We never leave your car unattended, every job ends with an inspection, and we carry public liability insurance.' },
-  { q: 'Do you do paint correction?', a: 'No, we do not offer paint correction. Our Executive Detail includes a clay bar treatment and a polish for shine only, which is not machine paint correction and does not remove swirl marks or scratches.' },
+  { q: 'Do you do paint correction?', a: 'No, we do not offer paint correction. Our Executive Detail includes a clay bar treatment and a hand polish for shine only, which is not machine paint correction and does not remove swirl marks or scratches.' },
   { q: 'Do you restore cloudy headlights?', a: 'Yes. We restore cloudy and yellowed headlights. Send us a photo on WhatsApp for a quote.' },
   { q: 'Do you offer ceramic coating?', a: 'No, we do not offer ceramic coating at the moment. Our spray wax and polish add gloss, not the long-term protection a coating gives.' },
   { q: 'Is The Car Bath well reviewed?', a: 'Yes. The Car Bath has 5.0 stars from 24 Google reviews, as of November 2026, and has been in business for more than 4 years.' },

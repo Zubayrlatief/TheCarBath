@@ -24,7 +24,7 @@
       <div class="wrap care__grid">
         <h2 class="quiet" data-snap>Add it to a wash or detail.</h2>
         <ul class="ring-list" data-rows>
-          <li v-for="s in services" :key="s.id"><RingBullet /><span><strong>{{ s.name }}, {{ s.priceLabel }}</strong> {{ s.line }}</span></li>
+          <li v-for="s in services" :key="s.id"><RingBullet /><span><strong>{{ s.name }}, {{ priceInText(s) }}.</strong> {{ s.line }}</span></li>
         </ul>
       </div>
     </section>
@@ -37,7 +37,7 @@ import ServicePage from '../components/ServicePage.vue'
 import { useSeo } from '../composables/useSeo'
 import { faqCare, faqService } from '../data/faq'
 import { faqSchema, pages, serviceSchema } from '../data/seo'
-import { services } from '../data/site'
+import { priceInText, services } from '../data/site'
 
 const faq = [
   faqCare[3],
