@@ -13,8 +13,9 @@
           </div>
           <p class="tier__price">
             <span>{{ current.name }}</span>
+            <span v-if="current.home" class="tier__alt">from</span>
             <FlipPrice :value="current.priceLabel" class="tier__amount" />
-            <span class="tier__alt">{{ sizeNote(current) }}</span>
+            <span v-if="!current.home" class="tier__alt">any car</span>
           </p>
         </div>
         <div id="tier-panel" class="tier__panel" role="tabpanel" :aria-labelledby="`tier-${current.id}`">
@@ -28,6 +29,10 @@
             <ul class="ring-list ring-list--tight">
               <li v-for="item in current.includes" :key="item"><RingBullet /><span>{{ item }}</span></li>
             </ul>
+            <dl v-if="current.home" class="tier__where">
+              <div><dt>At your home or office</dt><dd>{{ priceInText(current, 'home') }}</dd></div>
+              <div><dt>Dropped at our bay</dt><dd>{{ priceInText(current, 'bay') }}</dd></div>
+            </dl>
             <a v-if="current.byAppointment" class="btn btn--teal" :href="appointmentLink(current)" target="_blank" rel="noopener"><FlipLabel text="WhatsApp to book" /></a>
             <RouterLink v-else class="btn btn--teal" :to="`/bookings?service=${current.id}`"><FlipLabel :text="`Book ${current.tab}`" /></RouterLink>
           </div>
@@ -53,12 +58,12 @@
             <tr v-for="s in services" :key="s.id">
               <th scope="row">{{ s.name }}</th>
               <td>{{ s.line }}</td>
-              <td class="price-table__price"><FlipPrice :value="s.priceLabel" /><small class="price-alt">{{ sizeNote(s) }}</small></td>
+              <td class="price-table__price"><FlipPrice :value="s.priceLabel" /><small class="price-alt">{{ s.home ? 'A car, at our bay' : 'Any car' }}</small></td>
             </tr>
           </tbody>
         </table>
         <p class="prices__note">{{ highEndNote }}</p>
-        <p class="prices__links">Also by quote: <RouterLink to="/headlight-restoration-cape-town">headlight restoration</RouterLink>. Every price is the same <RouterLink to="/mobile-car-wash-cape-town">mobile</RouterLink> or <RouterLink to="/business-parks">on site</RouterLink>.</p>
+        <p class="prices__links">At your home or office it is {{ homeLine }}, and SUVs and bakkies cost more. <RouterLink to="/prices">See every price</RouterLink>. <RouterLink to="/headlight-restoration-cape-town">Headlight restoration</RouterLink> is part of the Executive Detail, or by quote on its own.</p>
       </div>
     </section>
     <ProofStrip />
@@ -106,7 +111,7 @@ import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { faqCare, faqPricing, faqService } from '../data/faq'
 import { faqSchema, pages, serviceSchema } from '../data/seo'
-import { contact, services, sizeNote, highEndNote } from '../data/site'
+import { contact, priceInText, services, highEndNote } from '../data/site'
 
 const root = useChoreography()
 const faq = [faqPricing[1], faqPricing[2], faqPricing[4], faqService[0], faqCare[1], faqCare[4]]
@@ -138,6 +143,8 @@ const work = [
   { src: '/img/white-gti.webp', alt: 'White Golf GTI with a glossy bonnet' },
 ]
 
+// "Essential Wash R180 and Signature Valet R550": what a car costs when we come to the client.
+const homeLine = services.filter((s) => s.home).map((s) => `${s.name} ${s.home.priceLabel}`).join(' and ')
 const active = ref('executive-detail')
 onMounted(() => {
   // Read after hydration, so the pre-rendered page and the first client render match.

@@ -17,14 +17,24 @@ export const highEndNote = 'Prices for high-end cars may go up after we inspect 
 export const rating = { score: '5.0', count: 24 }
 
 /**
- * A wash or a valet costs more on an SUV or bakkie (suvLabel, suvAmount). The Executive Detail
- * is one price for any car, so it has neither. The booking server holds the same prices
- * (TheCarBath_mail, lib/services.js): change both together.
+ * A price depends on two things.
+ * Size: a wash or a valet costs more on an SUV or bakkie (suvLabel, suvAmount).
+ * Place: priceLabel and suvLabel are the prices at our bay, where the client brings the car.
+ * When we come to them (their home, office or business park) the prices in `home` apply.
+ * The Executive Detail is one price for any car, anywhere, so it has neither.
+ * The booking server holds the same prices (TheCarBath_mail, lib/services.js): change both together.
  */
 export const sizes = [
   { id: 'car', name: 'Car', line: 'Hatchback, sedan or coupé.' },
   { id: 'suv', name: 'SUV or bakkie', line: 'Any SUV or bakkie.' },
 ]
+
+/** The two places a price can be for. Mobile and on-site bookings are 'home'; a drop-off is 'bay'. */
+export const places = [
+  { id: 'home', name: 'When we come to you', line: 'At your home or office, or at your business park or block on its set day.' },
+  { id: 'bay', name: 'When you bring it to us', line: 'At our bay in Frere Estate, by appointment. It costs less, because we do not travel.' },
+]
+export const placeOf = (mode) => (mode === 'dropoff' ? 'bay' : 'home')
 
 export const services = [
   {
@@ -36,6 +46,7 @@ export const services = [
     amount: 160,
     suvLabel: 'R200',
     suvAmount: 200,
+    home: { priceLabel: 'R180', amount: 180, suvLabel: 'R220', suvAmount: 220 },
     image: '/img/golf-gti-front-carport-cape-town.webp',
     alt: 'White Volkswagen Golf GTI under a carport, low front view of its glossy bonnet and red-striped headlight',
     line: 'Quick and affordable, for weekly or biweekly bookings.',
@@ -50,6 +61,7 @@ export const services = [
     amount: 450,
     suvLabel: 'R650',
     suvAmount: 650,
+    home: { priceLabel: 'R550', amount: 550, suvLabel: 'R750', suvAmount: 750 },
     image: '/img/bmw-m340i-interior-cape-town.webp',
     alt: 'Steering wheel, console and leather seat inside a BMW M340i',
     line: 'A complete clean with a spray wax finish, for biweekly or monthly bookings.',
@@ -64,9 +76,9 @@ export const services = [
     amount: 1500,
     image: '/img/bmw-x6m-matte-black-front.webp',
     alt: 'Matte black BMW X6 M under a carport, front view of its grille and headlight',
-    line: 'Clay bar and hand polish for the paint, for occasional use. By appointment only.',
+    line: 'Clay bar and hand polish for the paint, with headlight restoration. By appointment only.',
     byAppointment: true,
-    includes: ['Everything in the Signature Valet', 'Clay bar treatment, so the paint feels smooth', 'Hand polish for shine (not paint correction)'],
+    includes: ['Everything in the Signature Valet', 'Clay bar treatment, so the paint feels smooth', 'Hand polish for shine (not paint correction)', 'Headlight restoration'],
   },
 ]
 
@@ -101,14 +113,26 @@ export const care = [
 export const includesSentence = (service) =>
   service.includes.map((item, i) => (i === 0 || item.startsWith('Essential') ? item : item.charAt(0).toLowerCase() + item.slice(1))).join('; ')
 
-/** The price of a service for one size of vehicle: 'R200' for an SUV where it differs, else the one price. */
-export const priceFor = (service, size) => (size === 'suv' && service.suvLabel ? service.suvLabel : service.priceLabel)
+/** A service's prices for one place: the `home` prices when we come to the client, else the bay prices. */
+const pricesAt = (service, place) => (place === 'home' && service.home ? service.home : service)
 
-/** The short price for a card or a heading: 'From R160' where the size changes it, else 'R1500'. */
+/** The price of a service for a size of vehicle ('car' or 'suv') at a place ('home' or 'bay'). */
+export const priceFor = (service, size, place) => {
+  const p = pricesAt(service, place)
+  return size === 'suv' && p.suvLabel ? p.suvLabel : p.priceLabel
+}
+
+/** The short price for a card or a heading: the lowest price, 'From R160', or 'R1500' when there is only one. */
 export const fromLabel = (service) => (service.suvLabel ? `From ${service.priceLabel}` : service.priceLabel)
 
-/** The line under a price: what an SUV or bakkie pays, or that one price covers every car. */
-export const sizeNote = (service) => (service.suvLabel ? `SUVs and bakkies ${service.suvLabel}` : 'Any car')
+/** The line under a price: what an SUV or bakkie pays at that place, or that one price covers every car. */
+export const sizeNote = (service, place) => {
+  const p = pricesAt(service, place)
+  return p.suvLabel ? `SUVs and bakkies ${p.suvLabel}` : 'Any car'
+}
 
-/** A price in running text: 'R160 (SUVs and bakkies R200)', or 'R1500' alone. */
-export const priceInText = (service) => (service.suvLabel ? `${service.priceLabel} (SUVs and bakkies ${service.suvLabel})` : service.priceLabel)
+/** A price in running text for one place: 'R180 (SUVs and bakkies R220)', or 'R1500' alone. */
+export const priceInText = (service, place) => {
+  const p = pricesAt(service, place)
+  return p.suvLabel ? `${p.priceLabel} (SUVs and bakkies ${p.suvLabel})` : p.priceLabel
+}

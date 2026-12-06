@@ -790,3 +790,13 @@ address.contact-row { font-style: normal; padding-top: var(--head-gap); padding-
 .tier__price { flex-wrap: wrap; row-gap: 4px; }
 .svc-list--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .svc__price small { display: block; font-size: 13px; font-stretch: 100%; font-weight: 500; line-height: 1.2; }
+
+
+/* prices by place: we come to you, or you bring the car to our bay */
+.prices .prices__group { margin: 0 0 14px; }   /* beats ".prices h2", which leaves a section-sized gap */
+.prices .prices__group ~ .prices__group { margin-top: var(--head-gap); }
+.prices__where { margin: 0 0 clamp(20px, 2.4vw, 36px); max-width: 62ch; font-size: var(--size-lead); line-height: 1.32; }
+.tier__where { display: grid; gap: 8px; margin: 0; font-size: 16px; }
+.tier__where div { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.tier__where dt { font-weight: 600; }
+.tier__where dd { margin: 0; }

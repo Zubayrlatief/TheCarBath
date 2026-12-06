@@ -60,7 +60,7 @@
             </span>
           </RouterLink>
         </div>
-        <p class="wrap doors__other">Prefer to bring it to us? <RouterLink to="/bookings?mode=dropoff">Drop off by appointment</RouterLink> at 27 Honeyside Rd W, Frere Estate.</p>
+        <p class="wrap doors__other">Prefer to bring it to us? <RouterLink to="/bookings?mode=dropoff">Drop off by appointment</RouterLink> at 27 Honeyside Rd W, Frere Estate, and pay less: an Essential Wash is {{ services[0].priceLabel }} at our bay.</p>
       </section>
 
     </div>

@@ -2,7 +2,7 @@
   <ServicePage
     crumb="Headlight restoration"
     title="Headlight restoration in Cape Town."
-    answer="Headlight restoration clears cloudy, yellowed headlight lenses so they look clean again. The Car Bath does it at your home or office in Cape Town, or by appointment at our bay. Send us a photo for a quote."
+    answer="Headlight restoration clears cloudy, yellowed headlight lenses so they look clean again. The Car Bath does it at your home or office in Cape Town, or by appointment at our bay. Send us a photo for a quote. It is also included in every Executive Detail."
     image="/img/white-headlight.webp"
     alt="Clear headlight on a polished white BMW"
     :faq="faq"
@@ -24,7 +24,7 @@
       <div class="wrap care__grid">
         <h2 class="quiet" data-snap>Add it to a wash or detail.</h2>
         <ul class="ring-list" data-rows>
-          <li v-for="s in services" :key="s.id"><RingBullet /><span><strong>{{ s.name }}, {{ priceInText(s) }}.</strong> {{ s.line }}</span></li>
+          <li v-for="s in services" :key="s.id"><RingBullet /><span><strong>{{ s.name }}, {{ s.home ? 'from ' + s.priceLabel : s.priceLabel }}.</strong> {{ s.line }}</span></li>
         </ul>
       </div>
     </section>
@@ -37,7 +37,7 @@ import ServicePage from '../components/ServicePage.vue'
 import { useSeo } from '../composables/useSeo'
 import { faqCare, faqService } from '../data/faq'
 import { faqSchema, pages, serviceSchema } from '../data/seo'
-import { priceInText, services } from '../data/site'
+import { services } from '../data/site'
 
 const faq = [
   faqCare[3],

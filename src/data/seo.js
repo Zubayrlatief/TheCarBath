@@ -24,7 +24,7 @@ export const pages = {
   },
   '/mobile-car-wash-cape-town': {
     title: 'Mobile Car Wash in Cape Town, We Come to You | The Car Bath',
-    description: 'A mobile car wash that comes to your home or office in Cape Town. We bring our own water. R160 for a car, R200 for an SUV or bakkie. 5.0 stars on Google.',
+    description: 'A mobile car wash that comes to your home or office in Cape Town. We bring our own water. R180 for a car, R220 for an SUV or bakkie. 5.0 stars on Google.',
     crumb: 'Mobile car wash',
   },
   '/headlight-restoration-cape-town': {
@@ -39,7 +39,7 @@ export const pages = {
   },
   '/prices': {
     title: 'Car Wash & Detailing Prices in Cape Town | The Car Bath',
-    description: 'Essential Wash R160 (SUVs and bakkies R200), Signature Valet R450 (SUVs and bakkies R650), Executive Detail R1500 for any car. The same mobile or on site.',
+    description: 'Essential Wash R180 at your home or R160 at our bay. Signature Valet R550 or R450. Executive Detail R1500. SUVs and bakkies cost more. Every price listed.',
     crumb: 'Prices',
   },
   '/faq': {
@@ -72,9 +72,9 @@ export const notFound = {
 const serviceOffers = services.map((s) => ({
   '@type': 'Offer',
   priceCurrency: 'ZAR',
-  // A wash or a valet runs from the car price to the SUV and bakkie price.
+  // A wash or a valet runs from a car at our bay to an SUV or bakkie at the client's home.
   ...(s.suvAmount
-    ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.amount, maxPrice: s.suvAmount, priceCurrency: 'ZAR' } }
+    ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.amount, maxPrice: s.home?.suvAmount ?? s.suvAmount, priceCurrency: 'ZAR' } }
     : { price: s.amount }),
   itemOffered: { '@type': 'Service', name: s.name, description: s.line },
 }))

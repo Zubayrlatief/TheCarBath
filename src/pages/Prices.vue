@@ -5,7 +5,7 @@
         <div>
         <nav class="crumbs" aria-label="Breadcrumb"><RouterLink to="/">Home</RouterLink> <span aria-hidden="true">/</span> <span aria-current="page">Prices</span></nav>
         <h1 class="quiet svc-head__title" data-snap>Car wash and detailing prices in Cape Town.</h1>
-        <p class="lead svc-head__answer" data-rise>An Essential Wash costs R160 for a car and R200 for an SUV or bakkie. A Signature Valet costs R450 for a car and R650 for an SUV or bakkie. An Executive Detail costs R1500 for any car, by appointment only. Prices are the same mobile or on site, though high-end cars may cost more after inspection. They include VAT where applicable, and you pay when the work is done.</p>
+        <p class="lead svc-head__answer" data-rise>An Essential Wash costs R180 at your home and R160 at our bay. A Signature Valet costs R550 at your home and R450 at our bay. SUVs and bakkies cost R40 more for the wash and R200 more for the valet. An Executive Detail costs R1500 for any car, by appointment only. High-end cars may cost more after inspection. Prices include VAT where applicable, and you pay when the work is done.</p>
       </div>
         <figure class="svc-head__pic"><img src="/img/vw-tiguan-r-line-leather-seats-cape-town.webp" alt="Clean black leather front seats inside a Volkswagen Tiguan R-Line" width="1000" height="750" fetchpriority="high" /></figure>
       </div>
@@ -13,23 +13,22 @@
 
     <section class="prices prices--page chapter-paper">
       <div class="wrap">
-        <h2 class="sr-only">Fixed prices</h2>
-        <table class="price-table">
-          <caption class="sr-only">Car wash, valet and detail prices</caption>
-          <thead class="sr-only"><tr><th scope="col">Service</th><th scope="col">What’s included</th><th scope="col">Price</th></tr></thead>
-          <tbody>
-            <tr v-for="s in services" :key="s.id">
-              <th scope="row">{{ s.name }}</th>
-              <td>{{ s.line }}</td>
-              <td class="price-table__price">{{ s.priceLabel }}<small class="price-alt">{{ sizeNote(s) }}</small></td>
-            </tr>
-            <tr>
-              <th scope="row"><RouterLink to="/headlight-restoration-cape-town">Headlight restoration</RouterLink></th>
-              <td>Clears cloudy and yellowed headlight lenses.</td>
-              <td class="price-table__price price-table__price--quote">By quote</td>
-            </tr>
-          </tbody>
-        </table>
+        <template v-for="place in places" :key="place.id">
+          <h2 class="quiet prices__group" data-snap>{{ place.name }}.</h2>
+          <p class="prices__where">{{ place.line }}</p>
+          <table class="price-table">
+            <caption class="sr-only">Car wash, valet and detail prices: {{ place.name.toLowerCase() }}</caption>
+            <thead class="sr-only"><tr><th scope="col">Service</th><th scope="col">What it is for</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              <tr v-for="s in services" :key="s.id">
+                <th scope="row">{{ s.name }}</th>
+                <td>{{ s.line }}</td>
+                <td class="price-table__price">{{ priceFor(s, 'car', place.id) }}<small class="price-alt">{{ sizeNote(s, place.id) }}</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </template>
+        <p class="prices__links"><RouterLink to="/headlight-restoration-cape-town">Headlight restoration</RouterLink> is included in every Executive Detail. On its own, it is by quote.</p>
         <p class="prices__note">{{ highEndNote }}</p>
         <h2 class="quiet prices__compare-title" data-snap>What each step up adds.</h2>
         <div class="compare-wrap">
@@ -49,7 +48,7 @@
             </tbody>
           </table>
         </div>
-        <p class="prices__why">Every service is a full wash, inside and out. Signature adds a spray wax for extra gloss, an engine bay clean, a spot clean of stains on the seats and carpets, and leather conditioning. Executive is a different job for the paint: a clay bar treatment, then a polish by hand. That’s where the step up to R1500 goes, and why it is by appointment only.</p>
+        <p class="prices__why">Every service is a full wash, inside and out. Signature adds a spray wax for extra gloss, an engine bay clean, a spot clean of stains on the seats and carpets, and leather conditioning. Executive is a different job for the paint: a clay bar treatment, then a polish by hand, with the headlights restored too. That’s where the step up to R1500 goes, and why it is by appointment only. A visit to your home costs R20 more for an Essential Wash and R100 more for a Signature Valet than a drop-off at our bay, because we travel to you.</p>
         <p class="prices__note">Extra charges may apply for added services, difficult conditions, or travel beyond our standard 15km radius from Milnerton. We’ll tell you before we start. Business parks and apartment blocks: <RouterLink to="/business-parks">see how hosting works</RouterLink>.</p>
         <RouterLink class="btn btn--ink" to="/bookings"><FlipLabel text="Book now" /></RouterLink>
       </div>
@@ -76,7 +75,7 @@ import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { faqPricing } from '../data/faq'
 import { faqSchema } from '../data/seo'
-import { fromLabel, services, sizeNote, highEndNote } from '../data/site'
+import { fromLabel, places, priceFor, services, sizeNote, highEndNote } from '../data/site'
 
 const root = useChoreography()
 

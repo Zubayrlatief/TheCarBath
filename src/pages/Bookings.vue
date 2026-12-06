@@ -39,7 +39,7 @@
                 <input v-model="form.service" type="radio" name="service" :value="s.id" />
                 <span class="svc__name">{{ s.name }}</span>
                 <span class="svc__line">{{ s.includes.slice(0, 2).join('. ') }}.</span>
-                <span class="svc__price"><small v-if="!form.vehicleSize && s.suvLabel">From</small>{{ priceFor(s, form.vehicleSize) }}</span>
+                <span class="svc__price"><small v-if="!priceKnown && s.suvLabel">From</small>{{ priceFor(s, form.vehicleSize || 'car', place || 'bay') }}</span>
               </label>
             </div>
             <p class="field-note book__exec">The Executive Detail is by appointment only. <a :href="executiveWhatsApp" target="_blank" rel="noopener">WhatsApp us</a> to arrange it.</p>
@@ -139,7 +139,7 @@ import FlipLabel from '../components/FlipLabel.vue'
 import FlipPrice from '../components/FlipPrice.vue'
 import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
-import { contact, priceFor, services, sizes, highEndNote } from '../data/site'
+import { contact, placeOf, priceFor, services, sizes, highEndNote } from '../data/site'
 import { hoursText, nextOpenDays, slotsFor } from '../data/hours'
 
 const API = 'https://thecarbath-mail.vercel.app/api'
@@ -171,12 +171,17 @@ const form = reactive(blank())
 const bookable = services.filter((s) => !s.byAppointment)
 const executiveWhatsApp = `${contact.whatsapp}?text=${encodeURIComponent('Hi The Car Bath, I would like to book an Executive Detail.')}`
 
+// "R20 off an Essential Wash, R100 off a Signature Valet": what a drop-off saves on a visit to the client.
+const savings = bookable.filter((s) => s.home).map((s) => `R${s.home.amount - s.amount} off ${/^[AEIOU]/.test(s.name) ? 'an' : 'a'} ${s.name}`).join(', ')
 const modes = [
   { id: 'mobile', name: 'Mobile', line: 'We come to your home or office.' },
   { id: 'onsite', name: 'On site', line: 'At your business park or apartment block, on its set day.' },
-  { id: 'dropoff', name: 'Drop off', line: 'You bring it to our bay in Frere Estate, by appointment.' },
+  { id: 'dropoff', name: 'Drop off', line: `You bring it to our bay in Frere Estate, by appointment. It costs less: ${savings}.` },
 ]
 const mode = ref('')
+// A price needs the size of the vehicle and the place: we come to the client ('home'), or they come to our bay.
+const place = computed(() => (mode.value ? placeOf(mode.value) : ''))
+const priceKnown = computed(() => Boolean(form.vehicleSize && place.value))
 const DROP_OFF = `Drop-off at our bay, ${contact.address}`
 
 // The booking API only knows locations, so each mode maps onto the fields it expects.
@@ -243,8 +248,8 @@ const tried = ref(false)
 
 const chosen = computed(() => services.find((s) => s.id === form.service))
 const serviceName = computed(() => chosen.value?.name ?? 'Choose a service')
-// The price waits for the size of the vehicle, because an SUV or bakkie pays more for a wash or a valet.
-const servicePrice = computed(() => (chosen.value && form.vehicleSize ? priceFor(chosen.value, form.vehicleSize) : ''))
+// The price waits for the size of the vehicle and the place: an SUV or bakkie pays more, and so does a visit to the client.
+const servicePrice = computed(() => (chosen.value && priceKnown.value ? priceFor(chosen.value, form.vehicleSize, place.value) : ''))
 const sizeName = computed(() => sizes.find((z) => z.id === form.vehicleSize)?.name ?? 'Not chosen yet')
 
 const locationName = computed(() => {

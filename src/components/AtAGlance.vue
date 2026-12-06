@@ -19,9 +19,9 @@ defineProps({ ground: { type: String, default: 'paper' } })
 
 const facts = [
   { k: 'Services', v: 'Car washing, valeting, detailing and headlight restoration' },
-  { k: 'Prices', v: services.map((s) => `${s.name} ${priceInText(s)}`).join(', ') },
+  { k: 'Prices at your home', v: services.map((s) => `${s.name} ${priceInText(s, 'home')}`).join(', ') },
+  { k: 'Prices at our bay', v: services.map((s) => `${s.name} ${priceInText(s, 'bay')}`).join(', ') },
   { k: 'How', v: 'Mobile at your home or office, on site at your business park or block, or drop-off at 27 Honeyside Rd W, Frere Estate' },
-  { k: 'Same price', v: 'Mobile or on site' },
   { k: 'High-end cars', v: highEndNote },
   { k: 'Hours', v: contact.hours },
   { k: 'Reviews', v: `${rating.score} stars from ${rating.count} Google reviews` },
