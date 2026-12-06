@@ -59,8 +59,8 @@ export const pages = {
   },
   // Opened from QR codes on printed pieces. Hidden: not in the sitemap, and search engines are asked not to list it.
   '/links': {
-    title: 'The Car Bath: WhatsApp, Book, Instagram, TikTok',
-    description: 'WhatsApp The Car Bath, book a car wash or detail in Cape Town, or follow us on Instagram and TikTok.',
+    title: 'All Your Cars, Washed at Home | The Car Bath',
+    description: 'WhatsApp The Car Bath, book a car wash or detail in Cape Town, or follow our work on Instagram, TikTok and LinkedIn.',
     crumb: 'Links',
     hidden: true,
   },

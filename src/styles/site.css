@@ -803,29 +803,139 @@ address.contact-row { font-style: normal; padding-top: var(--head-gap); padding-
 
 
 /* ---------- links: the page a QR code opens ---------- */
-.links { min-height: 100svh; display: grid; justify-items: center; align-content: start; padding: clamp(32px, 7svh, 72px) var(--margin) 48px; }
-.links__col { width: min(100%, 440px); display: grid; justify-items: center; text-align: center; }
-.links__brand { display: grid; justify-items: center; gap: 16px; text-decoration: none; font-size: 13px; font-stretch: 125%; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
-.links__brand img { width: 88px; height: 88px; }
-.links__brand b { color: var(--teal); font-weight: inherit; }
-.links__title { margin: 32px 0 14px; font-size: clamp(34px, 9.4vw, 46px); }
-.links__line { margin: 0 0 36px; max-width: 30ch; font-size: 17px; line-height: 1.42; }
-.links__list { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 12px; }
+/* The pamphlet on a screen. One column on a phone: brand, the white GTI, the teal poster with the
+   things to tap, then who comes to your home. From 960px the poster and the pictures sit side by side. */
+
+.links { min-height: 100vh; min-height: 100svh; background: var(--paper); color: var(--ink); }
+.links :focus-visible { outline-color: var(--ink); }
+
+.links__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; padding-inline: var(--margin); }
+.links__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 12.5px; font-stretch: 125%; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; }
+.links__brand img { width: 40px; height: 40px; }
+.links__brand b { color: var(--teal-deep); font-weight: inherit; }
+.links__rated, .links__label, .links__social {
+  font-stretch: 112%; font-weight: 650; letter-spacing: 0.13em; text-transform: uppercase;
+}
+.links__rated { display: inline-flex; align-items: center; gap: 7px; padding-block: 12px; font-size: 11px; text-decoration: none; white-space: nowrap; }
+.links__rated svg { flex: none; color: var(--teal-deep); }
+.links__rated span { border-bottom: 1px solid var(--teal-deep); padding-bottom: 2px; }
+
+.links__sheet { display: flex; flex-direction: column; }
+/* On a phone the two halves interleave (picture, poster, buttons, team), so their wrappers step aside. */
+.links__side { display: contents; }
+
+/* The photograph is shown as it was taken: no tint, no shading, nothing laid over it. */
+.links__photo { order: 1; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink-2); }
+.links__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+
+.links__head { order: 2; container-type: inline-size; padding: 28px var(--margin) 0; background: var(--teal); }
+/* Each line is sized to fill the column edge to edge, as on the pamphlet's cover. */
+.links__title { margin: 0; font-stretch: 125%; font-weight: 850; line-height: 0.94; text-transform: uppercase; }
+/* The tracking is set on each line, not on the heading, so it scales with that line's own size. */
+.links__title span { display: block; white-space: nowrap; letter-spacing: -0.02em; }
+/* The two lines measure 10.56 and 12.12 ems in this typeface, so these sizes bring each to 99.5% of the column. */
+.links__title span:first-child { font-size: 9.42cqw; }
+.links__title span:last-child { margin-top: 0.1em; font-size: 8.21cqw; }
+/* Browsers from before container units (iPhones on iOS 15) get the same result worked out from the screen width. */
+@supports not (width: 1cqw) {
+  .links__title { --col: min(100vw - 2 * var(--margin), 620px); }
+  .links__title span:first-child { font-size: calc(var(--col) / 10.62); }
+  .links__title span:last-child { font-size: calc(var(--col) / 12.19); }
+  @media (min-width: 960px) { .links__title { --col: min(50vw - 2 * clamp(32px, 4.4vw, 88px) - 10px, 660px); } }
+}
+.links__lead { margin: 18px 0 0; font-size: clamp(16.5px, 4.6vw, 18px); line-height: 1.36; text-wrap: balance; }
+.links__lead b { display: block; margin-top: 2px; font-weight: 750; }
+
+.links__actions { order: 3; display: grid; gap: 10px; padding: 24px var(--margin) 36px; background: var(--teal); }
 .links__btn {
-  display: grid; grid-template-columns: 22px minmax(0, 1fr) 24px; align-items: center; gap: 14px;
-  min-height: 64px; padding: 0 18px; border: 1px solid rgb(255 255 255 / 0.36);
-  color: var(--white); text-align: left; text-decoration: none;
-  font-size: 13.5px; font-stretch: 112%; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;   /* the longest label fits one line on a 390px phone */
-  transition: transform 140ms var(--expo), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) 24px; grid-template-rows: auto auto;
+  column-gap: 14px; row-gap: 4px; align-content: center;
+  min-height: 72px; padding: 13px 18px; text-decoration: none;
+  font-size: 13.5px; font-stretch: 112%; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase;
+  transition: transform 140ms var(--expo), background-color 180ms ease, color 180ms ease;
 }
-.links__btn:active { transform: scale(0.98); }
-.links__btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-.links__btn--main { background: var(--teal); border-color: var(--teal); color: var(--ink); }
-.links__btn--main:focus-visible { outline-color: var(--white); }
+.links__btn > svg:first-child { grid-row: 1 / 3; align-self: center; }
+.links__btn > .flip-label { grid-column: 2; grid-row: 1; }
+.links__btn > small { grid-column: 2; grid-row: 2; font-size: 14.5px; font-stretch: 100%; font-weight: 450; letter-spacing: 0; text-transform: none; opacity: 0.82; }
+.links__btn > .arrow { grid-column: 3; grid-row: 1 / 3; align-self: center; }
+.links__btn:active, .links__social:active { transform: scale(0.98); }
+.links__btn--ink { background: var(--ink); color: var(--white); }
+.links__btn--ink > svg:first-child { color: var(--teal); }
+.links__btn--white { background: var(--white); color: var(--ink); }
+
+.links__label { margin: 0; font-size: 11.5px; }
+.links__label--follow { margin-top: 16px; }
+.links__follow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.links__social {
+  display: grid; justify-items: center; align-content: center; gap: 9px; min-height: 76px; padding: 10px 4px;
+  border: 1.5px solid var(--ink); font-size: 11.5px; letter-spacing: 0.1em; text-decoration: none;
+  transition: transform 140ms var(--expo), background-color 180ms ease, color 180ms ease;
+}
 @media (hover: hover) and (pointer: fine) {
-  .links__btn:hover { border-color: var(--white); }
-  .links__btn--main:hover { background: var(--white); border-color: var(--white); }
+  .links__btn--ink:hover { background: var(--white); color: var(--ink); }
+  .links__btn--ink:hover > svg:first-child { color: var(--teal-deep); }
+  .links__btn--white:hover, .links__social:hover { background: var(--ink); color: var(--white); }
 }
-.links__more { margin: 36px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 16px; }
-.links__more a { text-underline-offset: 0.25em; text-decoration-color: var(--teal); }
-.links__legal { margin: 20px 0 0; font-size: 13px; line-height: 1.4; color: rgb(255 255 255 / 0.72); }
+@media (max-width: 380px) {
+  .links__btn { column-gap: 12px; padding-inline: 14px; font-size: 12.5px; letter-spacing: 0.1em; }
+  .links__brand { font-size: 11.5px; letter-spacing: 0.15em; }
+  .links__brand img { width: 36px; height: 36px; }
+}
+/* The narrowest phones (320px): the brand and the rating still share one row without touching. */
+@media (max-width: 345px) {
+  .links__bar { gap: 8px; }
+  .links__brand { gap: 8px; font-size: 10.5px; letter-spacing: 0.12em; }
+  .links__brand img { width: 32px; height: 32px; }
+  .links__rated { gap: 5px; font-size: 10px; letter-spacing: 0.1em; }
+}
+
+.links__team { order: 4; padding: 44px var(--margin) 36px; }
+.links__h2 { --w: 125; margin: 12px 0 0; font-size: clamp(24px, 7.6vw, 36px); font-stretch: calc(var(--w) * 1%); font-weight: 850; line-height: 0.96; letter-spacing: -0.02em; text-transform: uppercase; }
+/* Two fixed lines, so the heading keeps its height while it snaps out to full width. */
+.links__h2 span { display: block; white-space: nowrap; }
+.links__faces { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.links__faces figure { margin: 0; }
+.links__faces img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.links__faces figcaption { margin-top: 9px; font-size: 16px; font-stretch: 106%; font-weight: 750; }
+.links__who { margin: 22px 0 0; max-width: 34ch; font-size: 18px; font-weight: 650; line-height: 1.34; text-wrap: balance; }
+.links__ticks { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; max-width: 46ch; font-size: 16.5px; line-height: 1.4; }
+.links__ticks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; }
+.links__ticks svg { width: 18px; height: 18px; margin-top: 3px; color: var(--teal-deep); }
+
+.links__foot { order: 5; padding: 0 var(--margin) 44px; }
+.links__more { margin: 0; padding-top: 22px; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 16px; }
+.links__more a { padding-block: 8px; text-underline-offset: 0.25em; text-decoration-color: var(--teal-deep); }
+.links__legal { margin: 10px 0 0; font-size: 13px; line-height: 1.4; color: rgb(7 9 10 / 0.72); }
+
+/* A short phone screen: a shallower picture, so the buttons stay within reach. */
+@media (max-height: 600px) and (max-width: 699px) {
+  .links__photo { aspect-ratio: 2 / 1; }
+  .links__head { padding-top: 22px; }
+  .links__lead { margin-top: 14px; }
+  .links__actions { padding-top: 20px; }
+}
+
+/* A tablet, or a phone on its side: still one column, kept to a readable width, with a shallower picture. */
+@media (min-width: 700px) {
+  .links__photo { aspect-ratio: 21 / 9; }
+  .links__bar, .links__head, .links__actions, .links__team, .links__foot { padding-inline: max(var(--margin), calc((100% - 620px) / 2)); }
+  .links__who { max-width: none; text-wrap: wrap; }
+  .links__who span { display: block; }
+}
+
+/* A wide screen: the teal poster stays put on the left while the pictures scroll on the right. */
+@media (min-width: 960px) {
+  .links__sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); background: linear-gradient(to right, var(--teal) 50%, var(--paper) 50%); }
+  .links__side { display: block; min-width: 0; }
+  .links__side--teal { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); padding: 40px clamp(32px, 4.4vw, 88px); }
+  .links__head, .links__actions { width: min(100%, 660px); margin-inline: auto; padding-inline: 0; background: none; }
+  .links__head { padding-top: 0; }
+  .links__actions { padding-bottom: 0; }
+  .links__lead { font-size: 20px; }
+  .links__btn { min-height: 76px; padding-inline: 22px; font-size: 14px; }
+  .links__photo { aspect-ratio: 3 / 2; }
+  .links__team, .links__foot { padding-inline: clamp(32px, 4.4vw, 88px); }
+  .links__team { padding-top: 48px; }
+  .links__bar { padding-inline: var(--margin); }
+  .links__faces { max-width: 600px; }
+}
