@@ -57,6 +57,13 @@ export const pages = {
     description: 'The Car Bath washes and details cars on site across Cape Town, with 4+ years on the job and 5.0 stars from 24 Google reviews. How to reach us and book.',
     crumb: 'About',
   },
+  // Opened from QR codes on printed pieces. Hidden: not in the sitemap, and search engines are asked not to list it.
+  '/links': {
+    title: 'The Car Bath: WhatsApp, Book, Instagram, TikTok',
+    description: 'WhatsApp The Car Bath, book a car wash or detail in Cape Town, or follow us on Instagram and TikTok.',
+    crumb: 'Links',
+    hidden: true,
+  },
   '/bookings': {
     title: 'Book a Car Wash or Detail in Cape Town | The Car Bath',
     description: 'Book a car wash, valet or detail in Cape Town online. Choose the service, the place and a free time, and you are booked straight away.',
@@ -83,7 +90,7 @@ const serviceOffers = services.map((s) => ({
  * Deliberately no aggregateRating or Review here: Google treats a business marking up
  * reviews of itself as self-serving, and asks sites not to aggregate from other sites.
  * The rating stays visible in the page text, and the Google listing is linked in sameAs.
- * Opening hours match the Google Business Profile (read 8 Nov 2026) and src/data/hours.js.
+ * Opening hours match src/data/hours.js: every day, 08:00 to 19:00 (the owner's decision, 6 Dec 2026).
  */
 export const business = {
   '@type': 'AutoWash',
@@ -97,8 +104,12 @@ export const business = {
   logo: `${SITE}/img/logo-512.png`,
   priceRange: 'R160 to R1500',
   openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Saturday', opens: '09:00', closes: '18:00' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Sunday', opens: '10:00', closes: '18:00' },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => `https://schema.org/${day}`),
+      opens: '08:00',
+      closes: '19:00',
+    },
   ],
   currenciesAccepted: 'ZAR',
   paymentAccepted: 'Cash, Card, EFT',

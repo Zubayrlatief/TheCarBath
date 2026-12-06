@@ -800,3 +800,32 @@ address.contact-row { font-style: normal; padding-top: var(--head-gap); padding-
 .tier__where div { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .tier__where dt { font-weight: 600; }
 .tier__where dd { margin: 0; }
+
+
+/* ---------- links: the page a QR code opens ---------- */
+.links { min-height: 100svh; display: grid; justify-items: center; align-content: start; padding: clamp(32px, 7svh, 72px) var(--margin) 48px; }
+.links__col { width: min(100%, 440px); display: grid; justify-items: center; text-align: center; }
+.links__brand { display: grid; justify-items: center; gap: 16px; text-decoration: none; font-size: 13px; font-stretch: 125%; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.links__brand img { width: 88px; height: 88px; }
+.links__brand b { color: var(--teal); font-weight: inherit; }
+.links__title { margin: 32px 0 14px; font-size: clamp(34px, 9.4vw, 46px); }
+.links__line { margin: 0 0 36px; max-width: 30ch; font-size: 17px; line-height: 1.42; }
+.links__list { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 12px; }
+.links__btn {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) 24px; align-items: center; gap: 14px;
+  min-height: 64px; padding: 0 18px; border: 1px solid rgb(255 255 255 / 0.36);
+  color: var(--white); text-align: left; text-decoration: none;
+  font-size: 13.5px; font-stretch: 112%; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;   /* the longest label fits one line on a 390px phone */
+  transition: transform 140ms var(--expo), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.links__btn:active { transform: scale(0.98); }
+.links__btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.links__btn--main { background: var(--teal); border-color: var(--teal); color: var(--ink); }
+.links__btn--main:focus-visible { outline-color: var(--white); }
+@media (hover: hover) and (pointer: fine) {
+  .links__btn:hover { border-color: var(--white); }
+  .links__btn--main:hover { background: var(--white); border-color: var(--white); }
+}
+.links__more { margin: 36px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 16px; }
+.links__more a { text-underline-offset: 0.25em; text-decoration-color: var(--teal); }
+.links__legal { margin: 20px 0 0; font-size: 13px; line-height: 1.4; color: rgb(255 255 255 / 0.72); }

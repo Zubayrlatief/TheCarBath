@@ -201,7 +201,7 @@ watch(mode, (m) => {
     form.privateLocation = ''
   }
 })
-// Only open days (Saturday and Sunday) are offered, and only their opening hours.
+// Only open days are offered (every day, from tomorrow), and only their opening hours.
 const days = ref([])
 const times = computed(() => (form.preferredDate ? slotsFor(form.preferredDate) : []))
 const taken = ref([])
@@ -233,7 +233,7 @@ watch(taken, (t) => { if (t.includes(form.preferredTime)) form.preferredTime = '
 
 onMounted(() => {
   // Date and query are per-visitor, so they are set after the pre-rendered page hydrates.
-  days.value = nextOpenDays(8)
+  days.value = nextOpenDays(14)
   form.preferredDate = days.value[0]
   if (bookable.some((s) => s.id === route.query.service)) form.service = route.query.service
   if (modes.some((m) => m.id === route.query.mode)) mode.value = route.query.mode

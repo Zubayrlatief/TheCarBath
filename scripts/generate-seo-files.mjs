@@ -7,7 +7,7 @@ import { contact, includesSentence, priceInText, rating, services } from '../src
 const today = new Date().toISOString().slice(0, 10)
 const priority = { '/': '1.0', '/bookings': '0.9', '/auto-detailing': '0.9', '/mobile-car-wash-cape-town': '0.9', '/prices': '0.8', '/our-work': '0.8' }
 
-const urls = Object.keys(pages).map((p) => `  <url>
+const urls = Object.keys(pages).filter((p) => !pages[p].hidden).map((p) => `  <url>
     <loc>${SITE}${p === '/' ? '/' : p}</loc>
     <lastmod>${today}</lastmod>
     <priority>${priority[p] ?? '0.7'}</priority>
@@ -43,7 +43,7 @@ ${services.map((s) => `- ${s.name}: ${s.home ? `${priceInText(s, 'home')} at you
 - Paint correction: not offered.
 - Ceramic coating: not offered.
 - SUVs and bakkies cost more for a wash or a valet, and a visit to your home, office or business park costs more than a drop-off at our bay, as shown above. Prices for high-end cars may go up after we inspect the car, because of the extra care they need. We’ll tell you the new price before we start.
-- Hours: ${contact.hours}. Closed Monday to Friday. One car at a time. No walk-ins. Online bookings are confirmed instantly by email, with a reminder the evening before.
+- Hours: ${contact.hours}. One car at a time. No walk-ins. Online bookings are confirmed instantly by email, with a reminder the evening before.
 - Service area: 15km from Milnerton as standard; also Woodstock and Frere Estate. Further areas may carry a travel charge.
 - Payment: cash, card or electronic transfer on completion.
 - Contact: ${contact.phone} (phone and WhatsApp), ${contact.email}

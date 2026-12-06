@@ -10,6 +10,8 @@ export const routes = [
   { path: '/our-work', name: 'OurWork', component: () => import('../pages/OurWork.vue') },
   { path: '/about', name: 'About', component: () => import('../pages/About.vue') },
   { path: '/bookings', name: 'Bookings', component: () => import('../pages/Bookings.vue') },
+  // The page a QR code opens: four links and nothing else, so it carries no site header or footer.
+  { path: '/links', name: 'Links', component: () => import('../pages/Links.vue'), meta: { bare: true } },
   { path: '/404', name: 'NotFound', component: () => import('../pages/NotFound.vue') },
   { path: '/:pathMatch(.*)*', component: () => import('../pages/NotFound.vue') },
 ]

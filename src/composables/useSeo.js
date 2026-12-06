@@ -4,6 +4,8 @@ import { business, breadcrumbs, notFound, OG_IMAGE, pages, SITE, website } from 
 /** Sets a page's head: unique title and description, canonical, social cards and JSON-LD. */
 export function useSeo(path, { schema = [], noindex = false } = {}) {
   const page = noindex ? notFound : pages[path]
+  // A hidden page (see pages in data/seo.js) keeps its own title but is not offered to search engines.
+  if (page.hidden) noindex = true
   const url = `${SITE}${path === '/' ? '/' : path}`
   const crumbs = noindex ? null : breadcrumbs(path)
   const graph = [website, business, crumbs, ...schema].filter(Boolean)
