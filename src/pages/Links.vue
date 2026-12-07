@@ -8,7 +8,7 @@
         <img src="/img/logo-96.png" width="40" height="40" alt="" />
         <span>The Car <b>Bath</b></span>
       </RouterLink>
-      <a class="links__rated" :href="contact.google" target="_blank" rel="noopener" :aria-label="`Rated ${rating.score} on Google: read the reviews`">
+      <a class="links__rated" :href="contact.google" target="_blank" rel="noopener" data-tap="reviews" :aria-label="`Rated ${rating.score} on Google: read the reviews`">
         <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.8z" /></svg>
         <span>{{ rating.score }} on Google</span>
       </a>
@@ -22,13 +22,13 @@
         </div>
 
         <nav class="links__actions" aria-label="Contact, booking and social media">
-          <a class="links__btn links__btn--ink" :href="whatsapp" target="_blank" rel="noopener">
+          <a class="links__btn links__btn--ink" :href="whatsapp" target="_blank" rel="noopener" data-tap="whatsapp">
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" :d="socialIcons.whatsapp" /></svg>
             <FlipLabel text="WhatsApp us" />
             <small>{{ contact.phone }}</small>
             <Arrow />
           </a>
-          <RouterLink class="links__btn links__btn--white" to="/bookings">
+          <RouterLink class="links__btn links__btn--white" to="/bookings" data-tap="book">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3v5M16 3v5" /></svg>
             <FlipLabel text="Book a wash or detail" />
             <small>{{ hoursLabel }}</small>
@@ -38,7 +38,7 @@
           <p class="links__label links__label--follow">Follow our work</p>
           <ul class="links__follow">
             <li v-for="s in socials" :key="s.id">
-              <a class="links__social" :href="s.href" target="_blank" rel="noopener">
+              <a class="links__social" :href="s.href" target="_blank" rel="noopener" :data-tap="s.id">
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" :d="socialIcons[s.id]" /></svg>
                 <span>{{ s.name }}</span>
               </a>
@@ -80,9 +80,9 @@
 
         <footer class="links__foot">
           <p class="links__more">
-            <RouterLink to="/prices">Prices</RouterLink>
-            <a :href="contact.phoneHref">Call {{ contact.phone }}</a>
-            <RouterLink to="/">Website</RouterLink>
+            <RouterLink to="/prices" data-tap="prices">Prices</RouterLink>
+            <a :href="contact.phoneHref" data-tap="call">Call {{ contact.phone }}</a>
+            <RouterLink to="/" data-tap="website">Website</RouterLink>
           </p>
           <p class="links__legal">The Car Bath (Pty) Ltd, registration 2026/952711/07</p>
         </footer>
@@ -99,6 +99,8 @@ import FlipLabel from '../components/FlipLabel.vue'
 import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { hoursText } from '../data/hours'
+import { count, track } from '../lib/analytics'
+import { visitMedium, visitSource } from '../lib/source'
 import { contact, priceFor, rating, services } from '../data/site'
 import { socialIcons } from '../data/social'
 
@@ -128,13 +130,26 @@ const ticks = [
   'Pay when it’s done. No contract',
 ]
 
-// A QR code can say where it was printed (?utm_source=pamphlet). The WhatsApp message then says so
-// too, which tells the team where the enquiry came from. Read after hydration: it is per visitor.
+// A QR code or a profile link says where it is (?utm_source=pamphlet). The WhatsApp message then says
+// so too, which tells the team where the enquiry came from: a WhatsApp chat cannot be followed once the
+// visitor leaves the site. Read after hydration: it is per visitor.
+const HELLO = {
+  pamphlet: 'Hi The Car Bath, I got your pamphlet.',
+  flyer: 'Hi The Car Bath, I saw your flyer.',
+  instagram: 'Hi The Car Bath, I found you on Instagram.',
+  tiktok: 'Hi The Car Bath, I found you on TikTok.',
+  linkedin: 'Hi The Car Bath, I found you on LinkedIn.',
+}
 const route = useRoute()
 const source = ref('')
-onMounted(() => { source.value = String(route.query.utm_source || '') })
-const whatsapp = computed(() => {
-  const text = source.value === 'pamphlet' ? 'Hi The Car Bath, I got your pamphlet.' : 'Hi The Car Bath.'
-  return `${contact.whatsapp}?text=${encodeURIComponent(text)}`
+onMounted(() => {
+  source.value = String(route.query.utm_source || '')
+  // Counted once per opening of the page: every opening, and the ones that came from a QR code.
+  count('view:links', visitSource())
+  if (visitMedium() === 'qr') {
+    track('qr_scan', { qr_source: visitSource() })
+    count('qr', visitSource())
+  }
 })
+const whatsapp = computed(() => `${contact.whatsapp}?text=${encodeURIComponent(HELLO[source.value] || 'Hi The Car Bath.')}`)
 </script>

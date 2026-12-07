@@ -141,6 +141,8 @@ import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { contact, placeOf, priceFor, services, sizes, highEndNote } from '../data/site'
 import { hoursText, nextOpenDays, slotsFor } from '../data/hours'
+import { count, track } from '../lib/analytics'
+import { bookingSource, visitSource } from '../lib/source'
 
 const API = 'https://thecarbath-mail.vercel.app/api'
 
@@ -231,7 +233,17 @@ watch(() => form.preferredDate, (d) => {
 })
 watch(taken, (t) => { if (t.includes(form.preferredTime)) form.preferredTime = '' })
 
+// Counted once: the visitor has begun the form (they said what we are washing, or typed their name).
+let started = false
+watch(() => form.vehicleSize || form.firstName, (begun) => {
+  if (!begun || started) return
+  started = true
+  track('booking_start')
+  count('start', visitSource())
+})
+
 onMounted(() => {
+  count('view:bookings', visitSource())
   // Date and query are per-visitor, so they are set after the pre-rendered page hydrates.
   days.value = nextOpenDays(14)
   form.preferredDate = days.value[0]
@@ -335,12 +347,22 @@ async function handleSubmit() {
       body: JSON.stringify({
         ...form,
         mode: mode.value,
+        // Where the visitor came from (a label such as "pamphlet / qr"), so the team's email can say so.
+        ...bookingSource(),
         // The API expects customBusinessPark for both 'other' and 'private'.
         customBusinessPark: form.businessPark === 'private' ? form.privateLocation : form.customBusinessPark,
       }),
     })
     const result = await response.json()
     if (response.ok) {
+      // The booking system counts the booking itself; this tells Google Analytics, with its value in rands.
+      track('booking_made', {
+        service: form.service,
+        vehicle_size: form.vehicleSize,
+        place: place.value,
+        value: Number(String(servicePrice.value).replace(/[^0-9.]/g, '')) || 0,
+        currency: 'ZAR',
+      })
       sent.value = result.message || `See you ${whenText.value}. Check your email for the confirmation.`
       Object.assign(form, blank(), { preferredDate: days.value[0] })
       mode.value = ''
