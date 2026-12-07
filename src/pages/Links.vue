@@ -126,7 +126,7 @@ const team = [
 
 const ticks = [
   'We stay outside: all we need is a tap and a plug point, and we can bring our own water on request',
-  'Soft cloths and pH-balanced soap, safe on your paint',
+  'Soft cloths and pH-balanced soap, safe on your paint and ceramic coatings',
   'Pay when it’s done. No contract',
 ]
 
