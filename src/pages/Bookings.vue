@@ -70,7 +70,7 @@
 
           <fieldset id="step-when" class="step" :class="{ 'is-missing': show('date') || show('time') }">
             <legend class="book__legend"><span class="step__n">4</span> When?</legend>
-            <p class="field-note book__hours">We're open {{ hoursText }}. One car at a time, so a booked time disappears for everyone else.</p>
+            <p class="field-note book__hours">We're open {{ hoursText }}, and you can book until {{ noticeText }} before a time. One car at a time, so a booked time disappears for everyone else.</p>
             <p id="day-label" class="book__label">Day</p>
             <div class="times days" role="radiogroup" aria-labelledby="day-label">
               <label v-for="d in days" :key="d" class="time day" :class="{ 'is-on': form.preferredDate === d }">
@@ -84,7 +84,7 @@
               </label>
             </div>
             <p id="slot-note" class="field-note" :class="{ 'is-error': slotError }" aria-live="polite">
-              {{ loadingSlots ? 'Checking which times are free…' : slotError || (times.length && taken.length === times.length ? 'That day is fully booked. Please choose another day.' : '') }}
+              {{ loadingSlots ? 'Checking which times are free…' : slotError || (form.preferredDate && !times.length ? 'No times are left on that day. Please choose another day.' : times.length && taken.length === times.length ? 'That day is fully booked. Please choose another day.' : '') }}
             </p>
             <p v-if="show('date') || show('time')" class="step__error">Choose a {{ show('date') ? 'day' : 'time' }}.</p>
           </fieldset>
@@ -132,7 +132,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Arrow from '../components/Arrow.vue'
 import FlipLabel from '../components/FlipLabel.vue'
@@ -140,7 +140,7 @@ import FlipPrice from '../components/FlipPrice.vue'
 import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { contact, placeOf, priceFor, services, sizes, highEndNote } from '../data/site'
-import { hoursText, nextOpenDays, slotsFor } from '../data/hours'
+import { hoursText, nextOpenDays, noticeText, openSlots, stillBookable, todayInCapeTown } from '../data/hours'
 import { count, track } from '../lib/analytics'
 import { bookingSource, visitSource } from '../lib/source'
 
@@ -203,35 +203,76 @@ watch(mode, (m) => {
     form.privateLocation = ''
   }
 })
-// Only open days are offered (every day, from tomorrow), and only their opening hours.
-const days = ref([])
-const times = computed(() => (form.preferredDate ? slotsFor(form.preferredDate) : []))
+// Days and times are Cape Town's. A time can be booked until two hours before it starts, so today is
+// offered while it still has one, and times drop off the list as the day goes on.
+// `now` is set once the page is in the browser (the pre-rendered page has no "now") and kept fresh.
+const now = ref(null)
+const days = computed(() => (now.value ? nextOpenDays(14, now.value) : []))
+// What the booking system itself offers on the chosen day, once it has answered. It has the last
+// word, in case the clock on the visitor's phone is wrong.
+const serverTimes = ref({ date: '', times: null })
+// The day the chosen time was picked on (kept by the watcher on `times` below).
+let pickedOn = ''
+const times = computed(() => {
+  if (!form.preferredDate || !now.value) return []
+  const date = form.preferredDate
+  const answer = serverTimes.value
+  const offered = openSlots(date, now.value).filter((t) => answer.date !== date || !answer.times || answer.times.includes(t))
+  // A time the visitor has already picked stays a few minutes after it stops being offered, so they
+  // can finish the form. The booking system allows the same few minutes.
+  const picked = form.preferredTime
+  if (picked && pickedOn === date && !offered.includes(picked) && stillBookable(date, picked, now.value)) return [picked, ...offered].sort()
+  return offered
+})
 const taken = ref([])
 const loadingSlots = ref(false)
-const dayName = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-ZA', { weekday: 'short' })
+const dayName = (d) => (now.value && d === todayInCapeTown(now.value) ? 'Today' : new Date(`${d}T12:00:00`).toLocaleDateString('en-ZA', { weekday: 'short' }))
 const dayDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' })
 
-// Ask the server which times on the chosen day are already booked, so they can't be picked.
+// Ask the server which times on the chosen day can still be booked and which are taken.
 async function loadTaken(date) {
   taken.value = []
+  serverTimes.value = { date: '', times: null }
   if (!date) return
   loadingSlots.value = true
   try {
     const r = await fetch(`${API}/slots?date=${date}`, { cache: 'no-store' })
     const j = await r.json()
-    if (form.preferredDate === date) taken.value = Array.isArray(j.taken) ? j.taken : []
+    if (form.preferredDate === date) {
+      taken.value = Array.isArray(j.taken) ? j.taken : []
+      serverTimes.value = { date, times: Array.isArray(j.times) ? j.times : null }
+    }
   } catch {
     // If the check fails, every time stays open; the server still refuses a double booking.
   } finally {
     loadingSlots.value = false
   }
 }
+let dayRanOut = false
 watch(() => form.preferredDate, (d) => {
-  if (form.preferredTime && !slotsFor(d).includes(form.preferredTime)) form.preferredTime = ''
-  slotError.value = ''
+  slotError.value = dayRanOut ? 'That day has no times left, so the next day is chosen. Please choose a time.' : ''
+  dayRanOut = false
   loadTaken(d)
 })
+// If the chosen day runs out of times while the page is open, the next day is chosen instead. The
+// time is cleared too, so nobody books the same hour on a different day without noticing.
+watch(days, (list) => {
+  if (!list.length || list.includes(form.preferredDate)) return
+  dayRanOut = Boolean(form.preferredDate)
+  if (dayRanOut) form.preferredTime = ''
+  form.preferredDate = list[0]
+})
+// A chosen time is dropped when it is no longer on the list: the visitor moved to a day that does
+// not have it, or it has come too close, and then the page says so.
+watch(times, (list) => {
+  if (!form.preferredTime) return
+  if (list.includes(form.preferredTime)) { pickedOn = form.preferredDate; return }
+  if (pickedOn === form.preferredDate && !slotError.value) slotError.value = `That time is now less than ${noticeText} away. Please choose a later one.`
+  form.preferredTime = ''
+})
 watch(taken, (t) => { if (t.includes(form.preferredTime)) form.preferredTime = '' })
+const refreshNow = () => { if (!document.hidden) now.value = new Date() }
+let tick
 
 // Counted once: the visitor has begun the form (they said what we are washing, or typed their name).
 let started = false
@@ -245,10 +286,17 @@ watch(() => form.vehicleSize || form.firstName, (begun) => {
 onMounted(() => {
   count('view:bookings', visitSource())
   // Date and query are per-visitor, so they are set after the pre-rendered page hydrates.
-  days.value = nextOpenDays(14)
-  form.preferredDate = days.value[0]
+  now.value = new Date()
+  form.preferredDate = days.value[0] || ''
+  // Keep "now" fresh while the page is open, and when the visitor comes back to the tab.
+  tick = setInterval(refreshNow, 30000)
+  document.addEventListener('visibilitychange', refreshNow)
   if (bookable.some((s) => s.id === route.query.service)) form.service = route.query.service
   if (modes.some((m) => m.id === route.query.mode)) mode.value = route.query.mode
+})
+onBeforeUnmount(() => {
+  clearInterval(tick)
+  document.removeEventListener('visibilitychange', refreshNow)
 })
 
 const submitting = ref(false)
@@ -319,7 +367,15 @@ async function slotIsFree() {
     })
     const result = await response.json()
     if (result.available) return true
-    slotError.value = 'That time is already booked. Please choose another.'
+    if (result.reason === 'notice') {
+      // The time has come too close while the page was open: drop it and bring the list up to date.
+      slotError.value = `That time is now less than ${noticeText} away. Please choose a later one.`
+      form.preferredTime = ''
+      now.value = new Date()
+      loadTaken(form.preferredDate)
+    } else {
+      slotError.value = 'That time is already booked. Please choose another.'
+    }
     return false
   } catch {
     // A failed check should not lose the customer: the booking itself re-checks the time atomically.
@@ -372,6 +428,7 @@ async function handleSubmit() {
     if (response.status === 409) {
       slotError.value = result.message || 'That time is no longer free. Please choose another.'
       form.preferredTime = ''
+      now.value = new Date()
       loadTaken(form.preferredDate)
       document.getElementById('step-when')?.scrollIntoView({ block: 'start' })
       return

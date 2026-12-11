@@ -1,6 +1,10 @@
 // Opening hours, as the owner set them on 6 Dec 2026: every day, 08:00 to 19:00.
 // (Before that: Saturday 09:00-18:00 and Sunday 10:00-18:00 only.) One-hour slots, one car at a time.
-// The booking server (TheCarBath_mail, lib/hours.js) enforces the same hours: keep them in step.
+//
+// Notice, as the owner set it on 12 Dec 2026: a time can be booked until two hours before it starts,
+// today included. (Before that: from tomorrow on.)
+//
+// The booking server (TheCarBath_mail, lib/hours.js) enforces the same hours and notice: keep them in step.
 
 const EVERY_DAY = { open: 8, close: 19 }
 // Keyed by day of the week, 0 = Sunday. A day left out is a closed day.
@@ -8,26 +12,63 @@ export const OPEN = { 0: EVERY_DAY, 1: EVERY_DAY, 2: EVERY_DAY, 3: EVERY_DAY, 4:
 
 export const hoursText = 'every day, 8am to 7pm'
 
+// How long before its start a time stops being offered.
+export const NOTICE_MINUTES = 120
+export const noticeText = 'two hours'
+// Someone who picked a time just before it stopped being offered gets this long to finish the form.
+export const FORM_GRACE_MINUTES = 15
+
+// Cape Town is UTC+2 all year (no daylight saving). Days and times here are Cape Town's, whatever
+// time zone the visitor's phone is in.
+const SAST_OFFSET_HOURS = 2
+
 const pad = (n) => String(n).padStart(2, '0')
-const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 
 /** Start times ('HH:00') on a 'YYYY-MM-DD' date; [] when closed. */
 export function slotsFor(date) {
-  const h = OPEN[new Date(`${date}T12:00:00`).getDay()]
+  const h = OPEN[new Date(`${date}T12:00:00Z`).getUTCDay()]
   if (!h) return []
   const out = []
   for (let t = h.open; t < h.close; t++) out.push(`${pad(t)}:00`)
   return out
 }
 
-/** The next `count` open days, starting tomorrow. */
-export function nextOpenDays(count = 8, from = new Date()) {
+/** Today's date in Cape Town, 'YYYY-MM-DD'. */
+export function todayInCapeTown(now = new Date()) {
+  return new Date(now.getTime() + SAST_OFFSET_HOURS * 3600000).toISOString().slice(0, 10)
+}
+
+/** 'YYYY-MM-DD' plus n days. */
+export function addDays(date, n) {
+  const d = new Date(`${date}T12:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + n)
+  return d.toISOString().slice(0, 10)
+}
+
+/** The instant (in milliseconds) a Cape Town 'YYYY-MM-DD' + 'HH:MM' starts at. */
+function slotStart(date, time) {
+  const [y, m, d] = date.split('-').map(Number)
+  const [h, min] = time.split(':').map(Number)
+  return Date.UTC(y, m - 1, d, h - SAST_OFFSET_HOURS, min || 0)
+}
+
+/** The start times on a date that can still be booked: opening hours, at least two hours away. */
+export function openSlots(date, now = new Date()) {
+  return slotsFor(date).filter((t) => slotStart(date, t) - now.getTime() >= NOTICE_MINUTES * 60000)
+}
+
+/** True while a booking for this time is still accepted: until a few minutes after it stops being offered. */
+export function stillBookable(date, time, now = new Date()) {
+  return slotsFor(date).includes(time) && slotStart(date, time) - now.getTime() >= (NOTICE_MINUTES - FORM_GRACE_MINUTES) * 60000
+}
+
+/** The next `count` days that still have a time to book, starting today. */
+export function nextOpenDays(count = 8, now = new Date()) {
   const out = []
-  const d = new Date(from)
-  d.setHours(12, 0, 0, 0)
+  let date = todayInCapeTown(now)
   for (let i = 0; out.length < count && i < 120; i++) {
-    d.setDate(d.getDate() + 1)
-    if (OPEN[d.getDay()]) out.push(iso(d))
+    if (openSlots(date, now).length) out.push(date)
+    date = addDays(date, 1)
   }
   return out
 }

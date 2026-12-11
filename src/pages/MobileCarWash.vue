@@ -23,7 +23,7 @@
       <div class="wrap how__grid">
         <h2 class="quiet" data-snap>How a mobile wash works.</h2>
         <ol class="how__list" data-rows>
-          <li><strong>Book</strong> Choose a service, an address and a time, at least 24 hours ahead.</li>
+          <li><strong>Book</strong> Choose a service, an address and a time, at least two hours ahead.</li>
           <li><strong>Stay where you are</strong> Leave the car parked and clear out your valuables. You don’t need to give us water.</li>
           <li><strong>Check it and pay</strong> Inspect the car before we leave, then pay by cash, card or transfer.</li>
         </ol>
