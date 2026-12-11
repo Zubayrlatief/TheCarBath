@@ -11,7 +11,7 @@ export const OG_IMAGE = `${SITE}/img/og-the-car-bath.jpg`
 export const pages = {
   '/': {
     title: 'Mobile & On-Site Car Detailing, Cape Town | The Car Bath',
-    description: 'Mobile car wash and detailing at your home or office, or on site at your business park or block in Cape Town. From R160. 5.0 stars from 24 Google reviews.',
+    description: `Mobile car wash and detailing at your home or office, or on site at your business park or block in Cape Town. From R160. ${rating.score} stars from ${rating.count} Google reviews.`,
     crumb: 'Home',
     image: '/img/hero-bmw-x6m-matte-black.webp',
     imageSrcset: '/img/hero-bmw-x6m-matte-black-600.webp 600w, /img/hero-bmw-x6m-matte-black.webp 896w',
@@ -54,7 +54,7 @@ export const pages = {
   },
   '/about': {
     title: 'About The Car Bath, Cape Town Car Wash & Detailing',
-    description: 'The Car Bath washes and details cars on site across Cape Town, with 4+ years on the job and 5.0 stars from 24 Google reviews. How to reach us and book.',
+    description: `The Car Bath washes and details cars on site across Cape Town, with 4+ years on the job and ${rating.score} stars from ${rating.count} Google reviews. How to reach us and book.`,
     crumb: 'About',
   },
   // Opened from QR codes on printed pieces. Hidden: not in the sitemap, and search engines are asked not to list it.

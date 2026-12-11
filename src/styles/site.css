@@ -365,6 +365,8 @@ html { scrollbar-color: var(--teal) var(--ink); }
 .reviews__stars { display: flex; gap: 3px; color: var(--teal-deep); }
 .reviews__card { perspective: 1000px; transform-style: preserve-3d; min-height: 7em; }
 .reviews__card blockquote { font-family: var(--serif); font-size: clamp(30px, 4vw, 62px); line-height: 1.16; letter-spacing: -0.01em; text-wrap: balance; }
+.reviews__card blockquote p + p { margin-top: 0.42em; }
+.reviews__card--long blockquote { font-size: clamp(21px, 2.5vw, 38px); line-height: 1.24; text-wrap: pretty; }
 .reviews__card figcaption { margin-top: 36px; font-weight: 600; font-size: 16px; }
 @media (max-width: 760px) { .reviews__grid { grid-template-columns: minmax(0, 1fr); } }
 

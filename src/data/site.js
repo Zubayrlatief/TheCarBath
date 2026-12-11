@@ -14,7 +14,8 @@ export const contact = {
 
 export const highEndNote = 'Prices for high-end cars may go up after we inspect the car, because of the extra care they need. We’ll tell you the new price before we start.'
 
-export const rating = { score: '5.0', count: 24 }
+// Read from the Google listing on 12 Dec 2026.
+export const rating = { score: '5.0', count: 30 }
 
 /**
  * A price depends on two things.
@@ -82,8 +83,16 @@ export const services = [
   },
 ]
 
-// Verbatim from the Google listing, read 1 Nov 2026.
+// Word for word from the Google listing, newest first: the first six were read on 12 Dec 2026, the
+// rest on 1 Nov 2026. Where a reviewer started a new paragraph the text has a \n, and the page shows
+// a new paragraph there. Names are a first name and the first letter of the surname.
 export const reviews = [
+  { text: 'I have a very busy life and small baby I cannot find time to go to car wash and my car is always dirty coz of kids mess\nThe car bath was very flexible and convenient coming to my home and washing my suv while I could go out and shop\nI left my car keys and my car was sorted at my home quick easy and efficient\nWell cleaned and attention to detail\nWill be calling the car bath every month for monthly clean', name: 'Ashiqa A.' },
+  { text: 'Dayaan and the guys at Car Bath were great. They were fast, efficient and made my car look like new. It was very convenient that they picked up my car at home and dropped it off when they finished. Will most likely become a repeat customer…', name: 'Abdillah W.' },
+  { text: '10/10\nGreat service from start to finish. The guys are friendly, take their time and pay attention to the little details. Really happy with the service. Definitely recommend giving them a try and will 100% be back again👌', name: 'Tashreeq L.' },
+  { text: 'Highly recommended as they done an amazing job, worked quick and gave an amazing client experience. Overall 5/5 and would definitely return.', name: 'Irshaad F.' },
+  { text: 'Excellent quick service. Car was spotless. Excellent job from the team 🙏', name: 'Zahoor J.' },
+  { text: 'Top class yet still efficient, I would highly recommend and definitely come again', name: 'Uthmaan S.' },
   { text: 'Absolutely amazing service! My car looks spotless, inside and out. The team was friendly, professional and paid great attention to detail. You can really see the effort they put into making sure everything is done properly. Definitely worth the visit, and I’ll be coming back again. Highly recommend!', name: 'Caitlin D.' },
   { text: 'Amazing service - very happy with my car.', name: 'Raniya H.' },
   { text: 'Amazing work. Effective and exactly what I was looking for', name: 'Haadi M.' },

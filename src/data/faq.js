@@ -32,7 +32,7 @@ export const faqCare = [
   { q: 'Do you do paint correction?', a: 'No, we do not offer paint correction. Our Executive Detail includes a clay bar treatment and a hand polish for shine only, which is not machine paint correction and does not remove swirl marks or scratches.' },
   { q: 'Do you restore cloudy headlights?', a: 'Yes. We restore cloudy and yellowed headlights. It is included in every Executive Detail. On its own, send us a photo on WhatsApp for a quote.' },
   { q: 'Do you offer ceramic coating?', a: 'No, we do not offer ceramic coating at the moment. Our spray wax and polish add gloss, not the long-term protection a coating gives.' },
-  { q: 'Is The Car Bath well reviewed?', a: 'Yes. The Car Bath has 5.0 stars from 24 Google reviews, as of November 2026, and has been in business for more than 4 years.' },
+  { q: 'Is The Car Bath well reviewed?', a: 'Yes. The Car Bath has 5.0 stars from 30 Google reviews, as of December 2026, and has been in business for more than 4 years.' },
 ]
 
 export const faqParks = [

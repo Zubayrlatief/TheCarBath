@@ -14,8 +14,8 @@
           </p>
           <a class="underlined" :href="contact.google" target="_blank" rel="noopener"><FlipLabel :text="`All ${rating.count} on Google`" /></a>
         </div>
-        <figure ref="card" class="reviews__card" aria-live="polite">
-          <blockquote>{{ reviews[index].text }}</blockquote>
+        <figure ref="card" class="reviews__card" :class="{ 'reviews__card--long': reviews[index].text.length > LONG }" aria-live="polite">
+          <blockquote><p v-for="(part, n) in reviews[index].text.split('\n')" :key="n">{{ part }}</p></blockquote>
           <figcaption>{{ reviews[index].name }}, on Google</figcaption>
         </figure>
       </div>
@@ -30,6 +30,8 @@ import FlipLabel from './FlipLabel.vue'
 import { contact, rating, reviews } from '../data/site'
 import { loadGsap, reduced } from '../lib/motion'
 
+// A review longer than this is set in smaller type, so it still fits on one phone screen.
+const LONG = 320
 const index = ref(0)
 const card = ref(null)
 let busy = false
