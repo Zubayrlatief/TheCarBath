@@ -34,15 +34,15 @@ const line = (p, label, note) => `- [${label}](${SITE}${p}): ${note}`
 
 writeFileSync('public/llms.txt', `# The Car Bath
 
-> Mobile and on-site car wash, valet and detailing business in Cape Town, South Africa. Comes to homes and offices, works on site at business parks and apartment blocks on a set day, and takes drop-offs by appointment at ${contact.address}. ${rating.score} stars from ${rating.count} Google reviews (November 2026). In business for 4+ years, with public liability insurance.
+> Mobile and on-site car wash, valet and detailing business in Cape Town, South Africa. Comes to homes and offices, works on site at business parks and apartment blocks on a set day, and takes drop-offs by appointment at ${contact.address}. ${rating.score} stars from ${rating.count} Google reviews (December 2026). In business for 4+ years, with public liability insurance.
 
 ## Key facts
 
-${services.map((s) => `- ${s.name}: ${s.home ? `${priceInText(s, 'home')} at your home or office; ${priceInText(s, 'bay')} at our bay` : `${s.priceLabel} for any car, anywhere`}${s.byAppointment ? ', by appointment only' : ''}. ${includesSentence(s)}.`).join('\n')}
+${services.map((s) => `- ${s.name}: ${priceInText(s)}${s.suvLabel ? '' : ' for any car'}${s.byAppointment ? ', by appointment only' : ''}. ${includesSentence(s)}.`).join('\n')}
 - Headlight restoration: included in the Executive Detail; on its own, priced by quote.
 - Paint correction: not offered.
 - Ceramic coating: not offered.
-- SUVs and bakkies cost more for a wash or a valet, and a visit to your home, office or business park costs more than a drop-off at our bay, as shown above. Prices for high-end cars may go up after we inspect the car, because of the extra care they need. We’ll tell you the new price before we start.
+- SUVs and bakkies cost more for a wash or a valet, as shown above. Prices are the same at your home or office, on site at your business park or block, or dropped at our bay. Prices for high-end cars may go up after we inspect the car, because of the extra care they need. We’ll tell you the new price before we start.
 - Hours: ${contact.hours}. One car at a time. No walk-ins. Online bookings are confirmed instantly by email, with a reminder the evening before.
 - Service area: 15km from Milnerton as standard; also Woodstock and Frere Estate. Further areas may carry a travel charge.
 - Payment: cash, card or electronic transfer on completion.

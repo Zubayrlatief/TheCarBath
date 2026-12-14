@@ -11,7 +11,7 @@ export const OG_IMAGE = `${SITE}/img/og-the-car-bath.jpg`
 export const pages = {
   '/': {
     title: 'Mobile & On-Site Car Detailing, Cape Town | The Car Bath',
-    description: `Mobile car wash and detailing at your home or office, or on site at your business park or block in Cape Town. From R160. ${rating.score} stars from ${rating.count} Google reviews.`,
+    description: `Mobile car wash and detailing at your home or office, or on site at your business park or block in Cape Town. From R180. ${rating.score} stars from ${rating.count} Google reviews.`,
     crumb: 'Home',
     image: '/img/hero-bmw-x6m-matte-black.webp',
     imageSrcset: '/img/hero-bmw-x6m-matte-black-600.webp 600w, /img/hero-bmw-x6m-matte-black.webp 896w',
@@ -19,7 +19,7 @@ export const pages = {
   },
   '/auto-detailing': {
     title: 'Car Detailing in Cape Town, Mobile or On Site | The Car Bath',
-    description: 'Car detailing in Cape Town, at your home, office or business park. Essential Wash from R160, Signature Valet from R450, Executive Detail R1500 by appointment.',
+    description: 'Car detailing in Cape Town, at your home, office or business park. Essential Wash from R180, Signature Valet from R550, Executive Detail R1500 by appointment.',
     crumb: 'Auto detailing',
   },
   '/mobile-car-wash-cape-town': {
@@ -39,7 +39,7 @@ export const pages = {
   },
   '/prices': {
     title: 'Car Wash & Detailing Prices in Cape Town | The Car Bath',
-    description: 'Essential Wash R180 at your home or R160 at our bay. Signature Valet R550 or R450. Executive Detail R1500. SUVs and bakkies cost more. Every price listed.',
+    description: 'Essential Wash R180, Signature Valet R550, Executive Detail R1500. SUVs and bakkies cost more. The same price at your home or at our bay. Every price listed.',
     crumb: 'Prices',
   },
   '/faq': {
@@ -49,7 +49,7 @@ export const pages = {
   },
   '/our-work': {
     title: 'Our Work: Cars We Detailed in Cape Town | The Car Bath',
-    description: 'Clips and photos of cars we washed and detailed in Cape Town in November 2026: a BMW M340i, a VW Golf GTI and a VW Tiguan R-Line. Washes from R160.',
+    description: 'Clips and photos of cars we washed and detailed in Cape Town in November 2026: a BMW M340i, a VW Golf GTI and a VW Tiguan R-Line. Washes from R180.',
     crumb: 'Our work',
   },
   '/about': {
@@ -79,9 +79,9 @@ export const notFound = {
 const serviceOffers = services.map((s) => ({
   '@type': 'Offer',
   priceCurrency: 'ZAR',
-  // A wash or a valet runs from a car at our bay to an SUV or bakkie at the client's home.
+  // A wash or a valet runs from the price for a car to the price for an SUV or bakkie.
   ...(s.suvAmount
-    ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.amount, maxPrice: s.home?.suvAmount ?? s.suvAmount, priceCurrency: 'ZAR' } }
+    ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.amount, maxPrice: s.suvAmount, priceCurrency: 'ZAR' } }
     : { price: s.amount }),
   itemOffered: { '@type': 'Service', name: s.name, description: s.line },
 }))
@@ -102,7 +102,7 @@ export const business = {
   email: contact.email,
   image: OG_IMAGE,
   logo: `${SITE}/img/logo-512.png`,
-  priceRange: 'R160 to R1500',
+  priceRange: 'R180 to R1500',
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',

@@ -107,8 +107,8 @@ import { socialIcons } from '../data/social'
 const root = useChoreography()
 useSeo('/links')
 
-// The lowest price when we come to the client: an Essential Wash on a car.
-const fromPrice = priceFor(services.find((s) => s.id === 'essential-wash'), 'car', 'home')
+// The lowest price: an Essential Wash on a car.
+const fromPrice = priceFor(services.find((s) => s.id === 'essential-wash'), 'car')
 const hoursLabel = hoursText.charAt(0).toUpperCase() + hoursText.slice(1)
 
 const socials = [

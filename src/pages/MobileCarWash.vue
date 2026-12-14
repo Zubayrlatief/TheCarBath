@@ -14,7 +14,7 @@
       <div class="wrap care__grid">
         <h2 class="quiet" data-snap>Three levels, all at your door.</h2>
         <ul class="ring-list" data-rows>
-          <li v-for="s in services" :key="s.id"><RingBullet /><span><strong>{{ s.name }}, {{ priceInText(s, 'home') }}.</strong> {{ includesSentence(s) }}.</span></li>
+          <li v-for="s in services" :key="s.id"><RingBullet /><span><strong>{{ s.name }}, {{ priceInText(s) }}.</strong> {{ includesSentence(s) }}.</span></li>
         </ul>
       </div>
     </section>
