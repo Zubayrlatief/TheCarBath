@@ -10,8 +10,8 @@ export const OG_IMAGE = `${SITE}/img/og-the-car-bath.jpg`
  */
 export const pages = {
   '/': {
-    title: 'Mobile & On-Site Car Detailing, Cape Town | The Car Bath',
-    description: `Mobile car wash and detailing at your home or office, or on site at your business park or block in Cape Town. From R180. ${rating.score} stars from ${rating.count} Google reviews.`,
+    title: 'Mobile Car Valet & Detailing, Cape Town | The Car Bath',
+    description: `Not a normal car wash: a hand valet and detailing service at your home, office or business park in Cape Town. From R180. ${rating.score} stars from ${rating.count} Google reviews.`,
     crumb: 'Home',
     image: '/img/hero-bmw-x6m-matte-black.webp',
     imageSrcset: '/img/hero-bmw-x6m-matte-black-600.webp 600w, /img/hero-bmw-x6m-matte-black.webp 896w',
@@ -38,7 +38,7 @@ export const pages = {
     crumb: 'Business parks',
   },
   '/prices': {
-    title: 'Car Wash & Detailing Prices in Cape Town | The Car Bath',
+    title: 'Car Wash, Valet & Detailing Prices in Cape Town | The Car Bath',
     description: 'Essential Wash R180, Signature Valet R550, Executive Detail R1500. SUVs and bakkies cost more. The same price at your home or at our bay. Every price listed.',
     crumb: 'Prices',
   },
@@ -49,12 +49,12 @@ export const pages = {
   },
   '/our-work': {
     title: 'Our Work: Cars We Detailed in Cape Town | The Car Bath',
-    description: 'Clips and photos of cars we washed and detailed in Cape Town in November 2026: a BMW M340i, a VW Golf GTI and a VW Tiguan R-Line. Washes from R180.',
+    description: 'Photos and clips of cars we have valeted and detailed around Cape Town: a Porsche 911 GT3, an Aston Martin DBS, a BMW X3, a Toyota Fortuner and more. From R180.',
     crumb: 'Our work',
   },
   '/about': {
     title: 'About The Car Bath, Cape Town Car Wash & Detailing',
-    description: `The Car Bath washes and details cars on site across Cape Town, with 4+ years on the job and ${rating.score} stars from ${rating.count} Google reviews. How to reach us and book.`,
+    description: `The Car Bath is a car valet and detailing team that works at homes, offices and business parks across Cape Town, with ${rating.score} stars from ${rating.count} Google reviews. How to reach us and book.`,
     crumb: 'About',
   },
   // Opened from QR codes on printed pieces. Hidden: not in the sitemap, and search engines are asked not to list it.
@@ -73,7 +73,7 @@ export const pages = {
 
 export const notFound = {
   title: 'Page not found | The Car Bath',
-  description: 'That page does not exist. See our car wash and detailing services in Cape Town.',
+  description: 'That page does not exist. See our car valet and detailing services in Cape Town.',
 }
 
 const serviceOffers = services.map((s) => ({
@@ -97,7 +97,7 @@ export const business = {
   '@id': BUSINESS_ID,
   name: 'The Car Bath',
   url: `${SITE}/`,
-  description: 'Mobile and on-site car wash, valet and detailing business in Cape Town. The team comes to homes and offices, works on site at business parks and apartment blocks, and takes drop-offs by appointment in Frere Estate.',
+  description: 'Mobile car valet and detailing business in Cape Town, not a drive-through car wash. The team cleans cars by hand at homes and offices, works on site at business parks and apartment blocks, and takes drop-offs by appointment in Frere Estate.',
   telephone: '+27685070088',
   email: contact.email,
   image: OG_IMAGE,
@@ -131,10 +131,10 @@ export const business = {
   ],
   sameAs: [contact.google, contact.facebook, contact.instagram, contact.tiktok, contact.linkedin],
   knowsAbout: ['Car washing', 'Car valeting', 'Car detailing', 'Headlight restoration'],
-  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Car wash and detailing services', itemListElement: serviceOffers },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Car valet and detailing services', itemListElement: serviceOffers },
   potentialAction: {
     '@type': 'ReserveAction',
-    name: 'Book a car wash or detail',
+    name: 'Book a car valet or detail',
     target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/bookings` },
   },
 }

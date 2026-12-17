@@ -3,7 +3,7 @@
     <div class="wrap glance__grid">
       <div>
         <h2 class="quiet" data-snap>The Car Bath, in short.</h2>
-        <p class="lead glance__lead">The Car Bath is a mobile and on-site car wash, valet and detailing business in Cape Town. We come to your home or office, or wash at your business park or apartment block on its set day. You can also drop off at our bay by appointment.</p>
+        <p class="lead glance__lead">The Car Bath is a mobile car valet and detailing business in Cape Town, not a drive-through car wash. We clean every car by hand, inside and out, at your home or office, or at your business park or apartment block on its set day. You can also drop off at our bay by appointment.</p>
       </div>
       <dl class="glance__facts">
         <div v-for="f in facts" :key="f.k"><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>

@@ -33,6 +33,7 @@ export const faqCare = [
   { q: 'Do you restore cloudy headlights?', a: 'Yes. We restore cloudy and yellowed headlights. It is included in every Executive Detail. On its own, send us a photo on WhatsApp for a quote.' },
   { q: 'Do you offer ceramic coating?', a: 'No, we do not offer ceramic coating at the moment. Our spray wax and polish add gloss, not the long-term protection a coating gives.' },
   { q: 'Is The Car Bath well reviewed?', a: 'Yes. The Car Bath has 5.0 stars from 30 Google reviews, as of December 2026, and has been in business for more than 4 years.' },
+  { q: 'Is The Car Bath a normal car wash?', a: 'No. The Car Bath is a car valet and detailing service, not a drive-through or roadside car wash. Every car is washed and dried by hand, inside and out, one car at a time and by appointment, at your home or office, at your business park or at our bay in Frere Estate. The Essential Wash is the regular clean, the Signature Valet is the deeper clean, and the Executive Detail adds a clay bar treatment, a hand polish and headlight restoration.' },
 ]
 
 export const faqParks = [
@@ -49,4 +50,4 @@ export const faqGroups = [
   { title: 'Business parks and apartment blocks', items: faqParks },
 ]
 
-export const faqHome = [faqService[0], faqPricing[1], faqPricing[4], faqService[3], faqCare[1]]
+export const faqHome = [faqCare[6], faqService[0], faqPricing[1], faqPricing[4], faqService[3], faqCare[1]]

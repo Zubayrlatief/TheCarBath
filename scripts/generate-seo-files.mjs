@@ -34,7 +34,7 @@ const line = (p, label, note) => `- [${label}](${SITE}${p}): ${note}`
 
 writeFileSync('public/llms.txt', `# The Car Bath
 
-> Mobile and on-site car wash, valet and detailing business in Cape Town, South Africa. Comes to homes and offices, works on site at business parks and apartment blocks on a set day, and takes drop-offs by appointment at ${contact.address}. ${rating.score} stars from ${rating.count} Google reviews (December 2026). In business for 4+ years, with public liability insurance.
+> Mobile car valet and detailing business in Cape Town, South Africa. Not a drive-through car wash: every car is cleaned by hand, inside and out, one at a time and by appointment. Comes to homes and offices, works on site at business parks and apartment blocks on a set day, and takes drop-offs by appointment at ${contact.address}. ${rating.score} stars from ${rating.count} Google reviews (December 2026). In business for 4+ years, with public liability insurance.
 
 ## Key facts
 
@@ -56,7 +56,7 @@ ${line('/mobile-car-wash-cape-town', 'Mobile car wash', 'how on-site washing wor
 ${line('/headlight-restoration-cape-town', 'Headlight restoration', 'clearing cloudy lenses')}
 ${line('/business-parks', 'Business parks and apartment blocks', 'what hosting needs and how it works')}
 ${line('/prices', 'Prices', 'every price in one table')}
-${line('/our-work', 'Our work', 'video clips and photos of recent cars we washed and detailed, November 2026')}
+${line('/our-work', 'Our work', 'photos and video clips of cars we have valeted and detailed, from a Porsche 911 GT3 to a Toyota Fortuner')}
 ${line('/faq', 'FAQ', 'answers about prices, booking, cover and care')}
 ${line('/about', 'About', 'who we are and how to reach us')}
 `)

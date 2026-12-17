@@ -2,9 +2,9 @@
   <ServicePage
     crumb="Mobile car wash"
     title="A mobile car wash in Cape Town that comes to you."
-    answer="Our mobile service washes and details your car at your home or office in Cape Town, at a time you book. We bring our own water. An Essential Wash at your home costs R180 for a car and R220 for an SUV or bakkie."
-    image="/img/bmw-m340i-rear-sunshine-cape-town.webp"
-    alt="Rear light and glossy white paint of a BMW M340i in Cape Town sunshine"
+    answer="Our mobile service valets and details your car by hand at your home or office in Cape Town, at a time you book. We bring our own water. An Essential Wash at your home costs R180 for a car and R220 for an SUV or bakkie."
+    image="/img/bmw-x3-front-after-wash-cape-town-wide.webp"
+    alt="Clean BMW X3 under a carport after a wash, with a wet-and-dry vacuum behind it"
     :faq="faq"
     faq-title="Mobile car wash questions."
     book-to="/bookings?mode=mobile&service=essential-wash"

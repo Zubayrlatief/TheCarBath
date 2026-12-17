@@ -119,6 +119,11 @@ useSeo('/auto-detailing', {
 const route = useRoute()
 
 const work = [
+  { src: '/img/porsche-911-gt3-red-rear-three-quarter-wide.webp', alt: 'Red Porsche 911 GT3 on brick paving, with farmland and mountains behind it, December 2025' },
+  { src: '/img/bmw-x3-front-after-wash-cape-town-wide.webp', alt: 'Clean BMW X3 under a carport after a wash, December 2026' },
+  { src: '/img/mercedes-c63-amg-tail-light-wide.webp', alt: 'Tail light and AMG badge of a white Mercedes-Benz C 63 AMG, November 2026' },
+  { src: '/img/mercedes-cls63-amg-front-wide.webp', alt: 'Grey Mercedes-Benz CLS 63 AMG, bonnet and headlight, November 2025' },
+  { src: '/img/bmw-x3-snow-foam-cape-town-wide.webp', alt: 'BMW X3 covered in snow foam under a carport, December 2026' },
   { src: '/img/bmw-m340i-rear-cape-town.webp', alt: 'Rear of a clean white BMW M340i with its tail lights on, November 2026' },
   { src: '/img/golf-gti-headlights-carport-cape-town.webp', alt: 'White Volkswagen Golf GTI under a carport with its headlights on, November 2026' },
   { src: '/img/vw-tiguan-r-line-running-lights-cape-town.webp', alt: 'White Volkswagen Tiguan R-Line under a carport with its running lights on, November 2026' },

@@ -9,13 +9,13 @@
       <div class="hero__copy">
         <p class="loud hero__stack" data-velocity aria-hidden="true">
           <span class="line line--1"><span>Your car.</span></span>
-          <span class="line line--2"><span><MorphWord :words="['Washed.', 'Valeted.', 'Detailed.']" /></span></span>
+          <span class="line line--2"><span><MorphWord :words="['Valeted.', 'Detailed.']" /></span></span>
           <span class="line line--3"><span>Your way.</span></span>
         </p>
         <div class="hero__foot">
-          <h1 class="lead hero__h1">Mobile and on-site car wash and detailing in Cape Town, whichever suits you.</h1>
+          <h1 class="lead hero__h1">Not a normal car wash. A mobile valet and detailing service in Cape Town, done by hand.</h1>
           <div class="hero__actions">
-            <RouterLink class="btn btn--teal" to="/bookings"><FlipLabel text="Book a wash" /></RouterLink>
+            <RouterLink class="btn btn--teal" to="/bookings"><FlipLabel text="Book now" /></RouterLink>
             <a class="hero__rating" :href="contact.google" target="_blank" rel="noopener">{{ rating.score }} stars from {{ rating.count }} Google reviews</a>
           </div>
         </div>
@@ -80,9 +80,25 @@
       </section>
 
       <div class="band" data-band aria-hidden="true">
-        <span class="band__word" data-band-word>A bath, not a rinse</span>
+        <span class="band__word" data-band-word>A valet, not a wash</span>
       </div>
 
+
+      <section class="process chapter-ink" aria-labelledby="valet-title">
+        <div class="wrap process__grid">
+          <figure class="process__pic" data-open data-drift><img src="/img/bmw-x3-snow-foam-cape-town-540.webp" srcset="/img/bmw-x3-snow-foam-cape-town-540.webp 540w, /img/bmw-x3-snow-foam-cape-town.webp 900w" sizes="(max-width: 760px) 100vw, 34vw" width="900" height="1600" alt="BMW X3 under a carport, its bonnet and windscreen covered in snow foam" loading="lazy" /></figure>
+          <div>
+            <h2 id="valet-title" class="quiet" data-snap>Why we call it a valet.</h2>
+            <p class="lead process__lead">A car wash gets the dirt off. A valet cleans the whole car by hand, inside and out, and a detail works on the paint itself. That is what we do.</p>
+            <ul class="ring-list" data-rows>
+              <li><RingBullet /><span><strong>By hand</strong> Washed and dried by hand with soft microfibre cloths. No tunnel and no spinning brushes.</span></li>
+              <li><RingBullet /><span><strong>Inside and out</strong> Every service includes the cabin: the seats, carpets and boot vacuumed, the windows cleaned, the dashboard and doors wiped.</span></li>
+              <li><RingBullet /><span><strong>One car at a time</strong> By appointment, at your home, your office or your business park. The time you book is yours alone.</span></li>
+              <li><RingBullet /><span><strong>Valet, then detail</strong> The Signature Valet adds a spray wax, the engine bay, stains and leather. The Executive Detail adds a clay bar, a hand polish and the headlights.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <AtAGlance />
 
@@ -100,7 +116,7 @@
 
       <section class="care chapter-ink">
         <div class="wrap care__grid">
-          <h2 class="quiet" data-snap>Your car is a big investment. We wash it like we know that.</h2>
+          <h2 class="quiet" data-snap>Your car is a big investment. We treat it like one.</h2>
           <ul class="ring-list" data-rows>
             <li v-for="c in care" :key="c.title"><RingBullet /><span><strong>{{ c.title }}</strong> {{ c.text }}</span></li>
           </ul>

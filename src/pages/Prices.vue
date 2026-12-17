@@ -4,7 +4,7 @@
       <div class="wrap svc-head__grid">
         <div>
         <nav class="crumbs" aria-label="Breadcrumb"><RouterLink to="/">Home</RouterLink> <span aria-hidden="true">/</span> <span aria-current="page">Prices</span></nav>
-        <h1 class="quiet svc-head__title" data-snap>Car wash and detailing prices in Cape Town.</h1>
+        <h1 class="quiet svc-head__title" data-snap>Car valet and detailing prices in Cape Town.</h1>
         <p class="lead svc-head__answer" data-rise>An Essential Wash costs R180 for a car and R220 for an SUV or bakkie. A Signature Valet costs R550 for a car and R750 for an SUV or bakkie. An Executive Detail costs R1500 for any car, by appointment only. The price is the same at your home or office, on site, or at our bay, though high-end cars may cost more after inspection. Prices include VAT where applicable, and you pay when the work is done.</p>
       </div>
         <figure class="svc-head__pic"><img src="/img/vw-tiguan-r-line-leather-seats-cape-town.webp" alt="Clean black leather front seats inside a Volkswagen Tiguan R-Line" width="1000" height="750" fetchpriority="high" /></figure>
@@ -45,7 +45,7 @@
             </tbody>
           </table>
         </div>
-        <p class="prices__why">Every service is a full wash, inside and out. Signature adds a spray wax for extra gloss, an engine bay clean, a spot clean of stains on the seats and carpets, and leather conditioning. Executive is a different job for the paint: a clay bar treatment, then a polish by hand, with the headlights restored too. That’s where the step up to R1500 goes, and why it is by appointment only.</p>
+        <p class="prices__why">Every service is done by hand, inside and out. Signature adds a spray wax for extra gloss, an engine bay clean, a spot clean of stains on the seats and carpets, and leather conditioning. Executive is a different job for the paint: a clay bar treatment, then a polish by hand, with the headlights restored too. That’s where the step up to R1500 goes, and why it is by appointment only.</p>
         <p class="prices__note">Extra charges may apply for added services, difficult conditions, or travel beyond our standard 15km radius from Milnerton. We’ll tell you before we start. Business parks and apartment blocks: <RouterLink to="/business-parks">see how hosting works</RouterLink>.</p>
         <RouterLink class="btn btn--ink" to="/bookings"><FlipLabel text="Book now" /></RouterLink>
       </div>
