@@ -90,7 +90,7 @@ const serviceOffers = services.map((s) => ({
  * Deliberately no aggregateRating or Review here: Google treats a business marking up
  * reviews of itself as self-serving, and asks sites not to aggregate from other sites.
  * The rating stays visible in the page text, and the Google listing is linked in sameAs.
- * Opening hours match src/data/hours.js: every day, 08:00 to 19:00 (the owner's decision, 6 Dec 2026).
+ * Opening hours match src/data/hours.js: weekdays 17:00 to 20:00, weekends 08:00 to 19:00 (the owner's decision, 23 Dec 2026).
  */
 export const business = {
   '@type': 'AutoWash',
@@ -106,7 +106,13 @@ export const business = {
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => `https://schema.org/${day}`),
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((day) => `https://schema.org/${day}`),
+      opens: '17:00',
+      closes: '20:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday', 'Sunday'].map((day) => `https://schema.org/${day}`),
       opens: '08:00',
       closes: '19:00',
     },

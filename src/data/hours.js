@@ -1,16 +1,17 @@
-// Opening hours, as the owner set them on 6 Dec 2026: every day, 08:00 to 19:00.
-// (Before that: Saturday 09:00-18:00 and Sunday 10:00-18:00 only.) One-hour slots, one car at a time.
+// Opening hours, as the owner set them on 23 Dec 2026: Monday to Friday 17:00 to 20:00, Saturday and
+// Sunday 08:00 to 19:00. (Before that: every day 08:00 to 19:00.) One-hour slots, one car at a time.
 //
 // Notice, as the owner set it on 12 Dec 2026: a time can be booked until two hours before it starts,
 // today included. (Before that: from tomorrow on.)
 //
 // The booking server (TheCarBath_mail, lib/hours.js) enforces the same hours and notice: keep them in step.
 
-const EVERY_DAY = { open: 8, close: 19 }
+const WEEKDAY = { open: 17, close: 20 }
+const WEEKEND = { open: 8, close: 19 }
 // Keyed by day of the week, 0 = Sunday. A day left out is a closed day.
-export const OPEN = { 0: EVERY_DAY, 1: EVERY_DAY, 2: EVERY_DAY, 3: EVERY_DAY, 4: EVERY_DAY, 5: EVERY_DAY, 6: EVERY_DAY }
+export const OPEN = { 0: WEEKEND, 1: WEEKDAY, 2: WEEKDAY, 3: WEEKDAY, 4: WEEKDAY, 5: WEEKDAY, 6: WEEKEND }
 
-export const hoursText = 'every day, 8am to 7pm'
+export const hoursText = 'weekdays 5pm to 8pm, weekends 8am to 7pm'
 
 // How long before its start a time stops being offered.
 export const NOTICE_MINUTES = 120
