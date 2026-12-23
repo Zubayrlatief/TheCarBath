@@ -2,10 +2,10 @@
   <section class="hero hero--short fhero">
     <div class="fhero__poster">
       <div class="fhero__frame">
-        <img class="fhero__photo" :src="p.src" :srcset="`${p.src720} 720w, ${p.src} 1080w`" sizes="(min-width: 1000px) 58vw, 100vw" :width="p.width" :height="p.height" :alt="p.alt" fetchpriority="high" decoding="async" />
+        <img class="fhero__photo" :src="p.src" :srcset="`${p.small} 800w, ${p.src} 1600w`" sizes="(min-width: 1000px) 58vw, 100vw" :width="p.width" :height="p.height" :alt="p.alt" fetchpriority="high" decoding="async" />
         <p class="fhero__title"><span v-for="l in festive.title" :key="l">{{ l }}</span></p>
         <!-- The car again, from the same photograph, so it stands in front of the words. -->
-        <img class="fhero__photo fhero__photo--car" :src="p.src" :srcset="`${p.src720} 720w, ${p.src} 1080w`" sizes="(min-width: 1000px) 58vw, 100vw" :width="p.width" :height="p.height" alt="" aria-hidden="true" decoding="async" />
+        <img class="fhero__photo fhero__photo--car" :src="p.src" :srcset="`${p.small} 800w, ${p.src} 1600w`" sizes="(min-width: 1000px) 58vw, 100vw" :width="p.width" :height="p.height" alt="" aria-hidden="true" decoding="async" />
       </div>
     </div>
 
