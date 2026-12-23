@@ -1,7 +1,8 @@
 <template>
   <div ref="root">
     <div class="hero-run">
-    <section class="hero">
+    <FestiveHero v-if="festiveOn" :h1="h1" />
+    <section v-else class="hero">
       <div class="hero__media">
         <img class="hero__photo--bmw" src="/img/hero-bmw-x6m-matte-black.webp" srcset="/img/hero-bmw-x6m-matte-black-600.webp 600w, /img/hero-bmw-x6m-matte-black.webp 896w" sizes="100vw" width="896" height="1200" alt="Matte black BMW X6 M under a carport with hanging plants, AI-generated image" fetchpriority="high" />
         <SwirlField class="hero__swirls" desktop-only :count="620" :alpha="0.2" :thickness="0.75" :sweep-max="0.16" />
@@ -13,8 +14,7 @@
           <span class="line line--3"><span>Your way.</span></span>
         </p>
         <div class="hero__foot">
-          <p v-if="festiveOn" class="hero__festive">{{ festive.short }}</p>
-          <h1 class="lead hero__h1">Not a normal car wash. A mobile valet and detailing service in Cape Town, done by hand.</h1>
+          <h1 class="lead hero__h1">{{ h1 }}</h1>
           <div class="hero__actions">
             <RouterLink class="btn btn--teal" to="/bookings"><FlipLabel text="Book now" /></RouterLink>
             <a class="hero__rating" :href="contact.google" target="_blank" rel="noopener">{{ rating.score }} stars from {{ rating.count }} Google reviews</a>
@@ -24,7 +24,6 @@
     </section>
 
     <div class="over">
-      <FestiveNotice />
       <section class="doors chapter-white">
         <div class="wrap doors__head">
           <h2 class="quiet" data-snap>Mobile or on site. You choose.</h2>
@@ -149,7 +148,7 @@
 import Arrow from '../components/Arrow.vue'
 import AtAGlance from '../components/AtAGlance.vue'
 import FaqList from '../components/FaqList.vue'
-import FestiveNotice from '../components/FestiveNotice.vue'
+import FestiveHero from '../components/FestiveHero.vue'
 import ClosingCall from '../components/ClosingCall.vue'
 import FlipLabel from '../components/FlipLabel.vue'
 import MorphWord from '../components/MorphWord.vue'
@@ -163,10 +162,10 @@ import { useFestive } from '../composables/useFestive'
 import { useSeo } from '../composables/useSeo'
 import { faqHome } from '../data/faq'
 import { faqSchema } from '../data/seo'
-import { festive } from '../data/festive'
 import { contact, care, fromLabel, rating, services } from '../data/site'
 
 const root = useChoreography()
 useSeo('/', { schema: [faqSchema(faqHome)] })
 const festiveOn = useFestive()
+const h1 = 'Not a normal car wash. A mobile valet and detailing service in Cape Town, done by hand.'
 </script>
