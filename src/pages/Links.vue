@@ -18,7 +18,7 @@
       <div class="links__side links__side--teal">
         <div class="links__head">
           <h1 class="links__title"><span>All your cars.</span> <span>Washed at home.</span></h1>
-          <p class="links__lead">Mobile car wash and detailing in Cape Town. <b>From {{ fromPrice }} a car. No call-out fee.</b></p>
+          <p class="links__lead">Mobile car wash and detailing in Cape Town. <b>From {{ fromPrice }} a car. No call-out fee.</b><b v-if="festiveOn">Open every day this festive season.</b></p>
         </div>
 
         <nav class="links__actions" aria-label="Contact, booking and social media">
@@ -97,6 +97,7 @@ import { useRoute } from 'vue-router'
 import Arrow from '../components/Arrow.vue'
 import FlipLabel from '../components/FlipLabel.vue'
 import { useChoreography } from '../composables/useChoreography'
+import { useFestive } from '../composables/useFestive'
 import { useSeo } from '../composables/useSeo'
 import { hoursText } from '../data/hours'
 import { count, track } from '../lib/analytics'
@@ -106,6 +107,7 @@ import { socialIcons } from '../data/social'
 
 const root = useChoreography()
 useSeo('/links')
+const festiveOn = useFestive()
 
 // The lowest price: an Essential Wash on a car.
 const fromPrice = priceFor(services.find((s) => s.id === 'essential-wash'), 'car')

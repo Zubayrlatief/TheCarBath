@@ -13,6 +13,7 @@
           <span class="line line--3"><span>Your way.</span></span>
         </p>
         <div class="hero__foot">
+          <p v-if="festiveOn" class="hero__festive">{{ festive.short }}</p>
           <h1 class="lead hero__h1">Not a normal car wash. A mobile valet and detailing service in Cape Town, done by hand.</h1>
           <div class="hero__actions">
             <RouterLink class="btn btn--teal" to="/bookings"><FlipLabel text="Book now" /></RouterLink>
@@ -23,6 +24,7 @@
     </section>
 
     <div class="over">
+      <FestiveNotice />
       <section class="doors chapter-white">
         <div class="wrap doors__head">
           <h2 class="quiet" data-snap>Mobile or on site. You choose.</h2>
@@ -147,6 +149,7 @@
 import Arrow from '../components/Arrow.vue'
 import AtAGlance from '../components/AtAGlance.vue'
 import FaqList from '../components/FaqList.vue'
+import FestiveNotice from '../components/FestiveNotice.vue'
 import ClosingCall from '../components/ClosingCall.vue'
 import FlipLabel from '../components/FlipLabel.vue'
 import MorphWord from '../components/MorphWord.vue'
@@ -156,11 +159,14 @@ import WorkReels from '../components/WorkReels.vue'
 import RingBullet from '../components/RingBullet.vue'
 import SwirlField from '../components/SwirlField.vue'
 import { useChoreography } from '../composables/useChoreography'
+import { useFestive } from '../composables/useFestive'
 import { useSeo } from '../composables/useSeo'
 import { faqHome } from '../data/faq'
 import { faqSchema } from '../data/seo'
+import { festive } from '../data/festive'
 import { contact, care, fromLabel, rating, services } from '../data/site'
 
 const root = useChoreography()
 useSeo('/', { schema: [faqSchema(faqHome)] })
+const festiveOn = useFestive()
 </script>

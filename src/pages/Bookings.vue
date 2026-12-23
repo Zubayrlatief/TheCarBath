@@ -4,6 +4,7 @@
       <div class="wrap">
         <h1 class="quiet" data-snap>Book a car wash or detail in Cape Town.</h1>
         <p class="lead" data-rise>Pick the service, the place and a free time, and you’re booked. We’ll email your confirmation and remind you the evening before.</p>
+        <p v-if="festiveOn" class="book-head__festive">{{ festive.short }}</p>
       </div>
     </section>
 
@@ -140,11 +141,14 @@ import FlipPrice from '../components/FlipPrice.vue'
 import { useChoreography } from '../composables/useChoreography'
 import { useSeo } from '../composables/useSeo'
 import { contact, priceFor, services, sizes, highEndNote } from '../data/site'
+import { useFestive } from '../composables/useFestive'
+import { festive } from '../data/festive'
 import { hoursText, nextOpenDays, noticeText, openSlots, stillBookable, todayInCapeTown } from '../data/hours'
 import { count, track } from '../lib/analytics'
 import { bookingSource, visitSource } from '../lib/source'
 
 const API = 'https://thecarbath-mail.vercel.app/api'
+const festiveOn = useFestive()
 
 const root = useChoreography()
 useSeo('/bookings')
